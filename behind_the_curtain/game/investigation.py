@@ -13,8 +13,10 @@ LeadDesk         routine leads wait in a Queue (first come, first served),
                  urgent leads in a PriorityQueue (most urgent first), and
                  the desk itself is a CircularQueue: only 3 folders fit
 Investigation    everything that changes while you play one case: clues
-                 found, leads, notebook (Deque), trail of actions
-                 (SinglyLinkedList) and the accusation rules
+                 found, leads, notebook (Deque, with a Stack to undo tearing
+                 out notes), trail of actions (SinglyLinkedList), the timeline
+                 wall, conversations with witnesses, routes found on the
+                 evidence board, and the accusation rules
 """
 
 from dsa.array import Array
@@ -23,10 +25,12 @@ from dsa.heap import PriorityQueue
 from dsa.linked_lists import SinglyLinkedList
 from dsa.searching import linear_search_all, binary_search_all
 from dsa.sorting import merge_sort
-from dsa.stack_queue import Queue, CircularQueue, Deque
+from dsa.stack_queue import Queue, CircularQueue, Deque, Stack
 from dsa.trees import BinarySearchTree, AVLTree
 from game.accusation import AccusationRules
 from game.evidence import EvidenceInventory
+from game.interrogation import Conversation
+from game.timeline import TimelineWall
 
 DESK_SIZE = 3           # lead folders that fit on the desk
 NOTEBOOK_SIZE = 30      # notes kept before the oldest is dropped
@@ -155,8 +159,25 @@ class LeadDesk:
         self.status.put(lead.lead_id, "done")
         return lead
 
+    def postpone(self):
+        """Move the front folder to the back of the desk. In a circular queue
+        that is one dequeue and one enqueue: nothing else moves. Returns it."""
+        if self.desk.is_empty():
+            return None
+        lead = self.desk.dequeue()
+        self.desk.enqueue(lead)
+        return lead
+
     def waiting_count(self):
         return len(self.routine) + len(self.urgent)
+
+
+class TornNote:
+    """A note torn out of the notebook, kept so it can be put back (undo)."""
+
+    def __init__(self, text, from_front):
+        self.text = text
+        self.from_front = from_front
 
 
 # ======================================================================
@@ -173,9 +194,14 @@ class Investigation:
         self.rules = AccusationRules(case.suspects.count())
         self.actions = 0
         self.just_found = Array()           # clues found by the last action
+        self.timeline = TimelineWall(case)
+        self.conversations = HashTable()    # witness ID -> Conversation
+        self.connections_found = HashTable()
+        self.torn_notes = Stack()           # torn-out notes, latest on top (undo)
         for evidence in case.evidence:
             if evidence.starts_found:
                 self.discover(evidence.evidence_id, "at the crime scene")
+        self.timeline.add_new_events(self.inventory)
         for lead in case.leads:
             if lead.unlocked_by is None:
                 self.leads.add(lead)
@@ -209,6 +235,8 @@ class Investigation:
             for lead in new_leads:
                 if self.leads.add(lead):
                     self.log("New lead: " + lead.title)
+        if self.timeline.add_new_events(self.inventory) > 0:
+            self.log("New event pinned to the timeline wall")
         return evidence
 
     # ----- Search Lab -----
@@ -259,6 +287,129 @@ class Investigation:
             self.discover(evidence_id, "lead: " + lead.title)
         self.leads.fill()
         return lead
+
+    def postpone_lead(self):
+        lead = self.leads.postpone()
+        if lead is not None:
+            self.log("Postponed the lead: " + lead.title)
+        return lead
+
+    # ----- Notebook -----
+
+    def add_note_at_back(self, text):
+        """Write at the back (oldest end). Refused when the notebook is full."""
+        if len(self.notebook) >= NOTEBOOK_SIZE:
+            return False
+        self.notebook.add_back(text)
+        return True
+
+    def tear_out(self, from_front):
+        """Remove the newest (front) or oldest (back) note. Returns its text."""
+        if self.notebook.is_empty():
+            return None
+        if from_front:
+            text = self.notebook.remove_front()
+        else:
+            text = self.notebook.remove_back()
+        self.torn_notes.push(TornNote(text, from_front))
+        return text
+
+    def undo_tear(self):
+        """Put the last torn-out note back where it came from (a Stack: last
+        torn out, first put back). False if there is nothing to undo."""
+        if self.torn_notes.is_empty():
+            return False
+        torn = self.torn_notes.pop()
+        if torn.from_front:
+            self.notebook.add_front(torn.text)
+        else:
+            self.notebook.add_back(torn.text)
+        return True
+
+    # ----- Timeline Wall -----
+
+    def sort_timeline(self, algorithm, moves=None):
+        """Sort the wall by time. Returns the StepCounter of that sort."""
+        self.just_found = Array()
+        self.actions += 1
+        counter = self.timeline.sort(algorithm, moves)
+        self.log(f"Sorted the timeline wall with {algorithm} sort "
+                 f"({counter.comparisons} comparisons)")
+        return counter
+
+    def expose_contradiction(self, one, other):
+        """Point at two events that cannot both be true. Returns a message."""
+        self.just_found = Array()
+        if not self.timeline.is_sorted():
+            return "Sort the wall by time first, so you can see what clashes."
+        if one == other:
+            return "Pick two different events."
+        self.actions += 1
+        contradiction = self.timeline.find_contradiction(one, other)
+        if contradiction is None:
+            self.log("Checked two events: no contradiction")
+            return "Those two events can both be true. No contradiction there."
+        if self.timeline.exposed.contains(contradiction.key()):
+            return "You have already exposed that contradiction."
+        self.timeline.exposed.put(contradiction.key(), True)
+        self.log("Exposed a contradiction on the timeline wall")
+        if contradiction.note != "":
+            self.add_note(contradiction.note)
+        if contradiction.reveals is not None:
+            self.discover(contradiction.reveals, "timeline wall")
+        return "Contradiction! " + contradiction.note
+
+    # ----- Interrogation -----
+
+    def talk_to(self, witness_id):
+        """The conversation with a witness. It is kept, so you can come back
+        and carry on where you stopped."""
+        conversation = self.conversations.get(witness_id)
+        if conversation is None:
+            witness = self.case.witness_by_id.get(witness_id)
+            conversation = Conversation(witness)
+            self.conversations.put(witness_id, conversation)
+            self.log("Started questioning " + witness.name)
+        return conversation
+
+    def ask_question(self, conversation, side):
+        """Ask question "a" or "b". A clue or note comes only the first time
+        you hear an answer. Returns the DialogueLine, or None."""
+        self.just_found = Array()
+        child = conversation.child(side)
+        if child is None:
+            return None
+        first_time = not conversation.heard.contains(child.value.code)
+        line = conversation.ask(side)
+        self.actions += 1
+        self.log(f"Asked {conversation.witness.name}: {line.ask}")
+        if first_time:
+            if line.note != "":
+                self.add_note(line.note)
+            if line.reveals is not None:
+                self.discover(line.reveals, "questioning " + conversation.witness.name)
+        return line
+
+    # ----- Evidence board -----
+
+    def trace_route(self, board, start, goal):
+        """Find a route between two spots on a board (BFS for people, Dijkstra
+        for the map). A key connection proves its clue. Returns a PathResult."""
+        self.just_found = Array()
+        self.actions += 1
+        result = board.route(start, goal)
+        self.log(f"Traced a route from {start} to {goal}: {result}")
+        if not result.found():
+            return result
+        for connection in self.case.key_connections:
+            if connection.matches(board.kind, start, goal) and \
+                    not self.connections_found.contains(connection.key()):
+                self.connections_found.put(connection.key(), True)
+                if connection.note != "":
+                    self.add_note(connection.note)
+                if connection.reveals is not None:
+                    self.discover(connection.reveals, "evidence board")
+        return result
 
     # ----- Accusing -----
 

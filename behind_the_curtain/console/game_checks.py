@@ -1,5 +1,6 @@
 """
 game_checks.py - Self-checks for the game logic in game/ (Phase 3).
+The Phase 5 tools have their own file: tool_checks.py.
 They run as part of:  python text_console.py check
 """
 
@@ -73,8 +74,8 @@ def run_checks(report):
 def check_loader(report):
     report.section("Game: loading case 1")
     case = load_case(FIRST_CASE)
-    report.check("case 1 loads with 5 suspects, 11 clues, 15 records, 7 leads",
-                 case.suspects.count() == 5 and case.evidence.count() == 11
+    report.check("case 1 loads with 5 suspects, 15 clues, 15 records, 7 leads",
+                 case.suspects.count() == 5 and case.evidence.count() == 15
                  and case.records.count() == 15 and case.leads.size == 7)
     report.check("tries = suspects - 2 = 3", case.tries_allowed() == 3)
     report.check("suspects are found by ID through the hash table",

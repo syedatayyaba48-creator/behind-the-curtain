@@ -17,10 +17,14 @@ import os
 
 from dsa.array import Array
 from dsa.hash_table import HashTable
+from dsa.trees import BinaryTree, TreeNode
 from game.accusation import Solution, slot_names
+from game.board import Board, Spot, Link, KeyConnection
 from game.evidence import Evidence, EvidenceCatalog
+from game.interrogation import DialogueLine, Witness
 from game.investigation import Record, Lead, RecordsComputer
 from game.suspects import Suspect, SuspectList
+from game.timeline import TimelineEvent, Contradiction
 
 
 class CaseFileError(Exception):
@@ -46,6 +50,15 @@ class Case:
         self.leads = Array()
         self.leads_unlocked_by = HashTable()   # evidence ID -> Array of Leads it unlocks
         self.solution = None
+        # Phase 5 tools (each section is optional in a case file)
+        self.timeline = Array()                 # TimelineEvents, in the wall's starting order
+        self.timeline_by_id = HashTable()
+        self.contradictions = Array()
+        self.witnesses = Array()
+        self.witness_by_id = HashTable()
+        self.people = None                      # Board: the relationship network
+        self.museum = None                      # Board: the map, minutes on foot
+        self.key_connections = Array()
 
     def tries_allowed(self):
         return self.suspects.count() - 2
@@ -120,6 +133,7 @@ def build_case(raw, source):
         case.leads.append(lead)
 
     case.solution = read_solution(need(raw, "solution", source), source + ", solution")
+    read_phase_5_sections(raw, case, source)
     check_links(case)
     index_leads(case)
     check_solvable(case)
@@ -191,6 +205,132 @@ def read_solution(item, where):
 
 
 # ======================================================================
+#  Reading the Phase 5 sections: timeline, witnesses, evidence board
+# ======================================================================
+
+def read_phase_5_sections(raw, case, source):
+    position = 0
+    for item in optional_list(raw, "timeline", source):
+        position += 1
+        event = read_event(item, f"{source}, timeline event {position}")
+        if case.timeline_by_id.contains(event.event_id):
+            raise CaseFileError(f"{source}: two timeline events share the ID {event.event_id}")
+        case.timeline.append(event)
+        case.timeline_by_id.put(event.event_id, event)
+    for item in optional_list(raw, "contradictions", source):
+        where = source + ", contradiction"
+        events = need_list(item, "events", where)
+        if len(events) != 2:
+            raise CaseFileError(where + ": 'events' needs exactly two event IDs")
+        contradiction = Contradiction(str(events[0]), str(events[1]))
+        reveals = optional_text(item, "reveals")
+        if reveals != "":
+            contradiction.reveals = reveals
+        contradiction.note = optional_text(item, "note")
+        case.contradictions.append(contradiction)
+    position = 0
+    for item in optional_list(raw, "witnesses", source):
+        position += 1
+        witness = read_witness(item, f"{source}, witness {position}")
+        if case.witness_by_id.contains(witness.witness_id):
+            raise CaseFileError(f"{source}: two witnesses share the ID {witness.witness_id}")
+        case.witnesses.append(witness)
+        case.witness_by_id.put(witness.witness_id, witness)
+    case.people = read_board(raw, "people", "people", "relationships", source)
+    case.museum = read_board(raw, "map", "rooms", "corridors", source)
+    for item in optional_list(raw, "key_connections", source):
+        where = source + ", key connection"
+        connection = KeyConnection(need_text(item, "board", where), need_text(item, "from", where),
+                                   need_text(item, "to", where))
+        reveals = optional_text(item, "reveals")
+        if reveals != "":
+            connection.reveals = reveals
+        connection.note = optional_text(item, "note")
+        case.key_connections.append(connection)
+
+
+def read_event(item, where):
+    event_id = need_text(item, "id", where)
+    try:
+        event = TimelineEvent(event_id, need_text(item, "time", where), need_text(item, "text", where))
+    except ValueError:
+        raise CaseFileError(where + ": 'time' must look like 21:45")
+    event.source = optional_text(item, "source")
+    unlocked_by = optional_text(item, "unlocked_by")
+    if unlocked_by != "":
+        event.unlocked_by = unlocked_by
+    return event
+
+
+def read_witness(item, where):
+    witness = Witness(need_text(item, "id", where), need_text(item, "name", where))
+    witness.role = optional_text(item, "role")
+    witness.photo = optional_text(item, "photo")
+    witness.tree = BinaryTree()
+    witness.tree.root = read_dialogue(need(item, "dialogue", where), where + ", dialogue",
+                                      witness.witness_id, True)
+    return witness
+
+
+def read_dialogue(item, where, code, opening):
+    """Build the dialogue tree below one JSON node, using recursion: read
+    this node, then call read_dialogue again for its "a" and "b" children.
+    `code` records the path, e.g. "W1ab", so every line has a unique name."""
+    ask = ""
+    if not opening:
+        ask = need_text(item, "ask", where)
+    line = DialogueLine(code, ask, need_text(item, "line", where))
+    reveals = optional_text(item, "reveals")
+    if reveals != "":
+        line.reveals = reveals
+    line.note = optional_text(item, "note")
+    node = TreeNode(line)
+    if item.get("a") is not None:
+        node.left = read_dialogue(item["a"], where + " > a", code + "a", False)
+    if item.get("b") is not None:
+        node.right = read_dialogue(item["b"], where + " > b", code + "b", False)
+    return node
+
+
+def read_board(raw, kind, spots_field, links_field, source):
+    """One evidence-board graph, or None if the case file does not have it."""
+    if raw.get(spots_field) is None:
+        return None
+    board = Board(kind)
+    position = 0
+    for item in need_list(raw, spots_field, source):
+        position += 1
+        where = f"{source}, {spots_field} {position}"
+        spot = Spot(need_text(item, "name", where), need_number(item, "x", where),
+                    need_number(item, "y", where))
+        if board.has(spot.name):
+            raise CaseFileError(f"{source}: '{spot.name}' appears twice in '{spots_field}'")
+        suspect_id = optional_text(item, "suspect")
+        if suspect_id != "":
+            spot.suspect_id = suspect_id
+        board.add_spot(spot)
+    position = 0
+    for item in optional_list(raw, links_field, source):
+        position += 1
+        where = f"{source}, {links_field} {position}"
+        first = need_text(item, "from", where)
+        second = need_text(item, "to", where)
+        for name in (first, second):
+            if not board.has(name):
+                raise CaseFileError(f"{where}: there is no '{name}' in '{spots_field}'")
+        if kind == "map":
+            weight = need_number(item, "minutes", where)
+            if weight < 0:
+                raise CaseFileError(where + ": 'minutes' cannot be negative")
+            label = f"{weight} min"
+        else:
+            weight = 1
+            label = optional_text(item, "label")
+        board.add_link(Link(first, second, label, weight))
+    return board
+
+
+# ======================================================================
 #  Checking the case makes sense
 # ======================================================================
 
@@ -216,6 +356,43 @@ def check_links(case):
         if suspect.suspect_id != solution.culprit and suspect.cleared_reason == "":
             raise CaseFileError(f"{source}, suspect {suspect.suspect_id}: an innocent "
                                 f"suspect needs a 'cleared_reason'")
+    check_phase_5_links(case)
+
+
+def check_phase_5_links(case):
+    source = case.source
+    for event in case.timeline:
+        must_be_evidence(case, event.unlocked_by, f"{source}, event {event.event_id}: 'unlocked_by'")
+    for contradiction in case.contradictions:
+        for event_id in (contradiction.first_id, contradiction.second_id):
+            if not case.timeline_by_id.contains(event_id):
+                raise CaseFileError(f"{source}, contradiction: there is no timeline event {event_id}")
+        must_be_evidence(case, contradiction.reveals, f"{source}, contradiction: 'reveals'")
+    for witness in case.witnesses:
+        for line in witness.tree.preorder():
+            must_be_evidence(case, line.reveals, f"{source}, witness {witness.witness_id}: 'reveals'")
+    if case.people is not None:
+        for spot in case.people.spots:
+            if spot.suspect_id is not None and case.suspects.get(spot.suspect_id) is None:
+                raise CaseFileError(f"{source}, people: there is no suspect {spot.suspect_id}")
+    for connection in case.key_connections:
+        where = f"{source}, key connection {connection.first} - {connection.second}"
+        board = board_for(case, connection.board_kind)
+        if board is None:
+            raise CaseFileError(where + ": 'board' must be \"people\" or \"map\" (and that section must exist)")
+        for name in (connection.first, connection.second):
+            if not board.has(name):
+                raise CaseFileError(f"{where}: there is no '{name}' on the {connection.board_kind} board")
+        must_be_evidence(case, connection.reveals, where + ": 'reveals'")
+
+
+def board_for(case, kind):
+    """The people board or the map board, by name (None if missing)."""
+    if kind == "people":
+        return case.people
+    if kind == "map":
+        return case.museum
+    return None
 
 
 def must_be_evidence(case, evidence_id, where):
@@ -235,10 +412,10 @@ def index_leads(case):
 
 
 def findable_evidence(case):
-    """Every evidence ID a player can reach with the records computer and
-    the lead desk, as a HashTable (ID -> True). It starts from the
-    crime-scene clues and every record, then keeps following the leads
-    those unlock until nothing new turns up."""
+    """Every evidence ID a player can reach with the game's tools, as a
+    HashTable (ID -> True). Crime-scene clues, records, witness answers and
+    key connections can always be reached. Then we keep following the leads
+    and contradictions those unlock until nothing new turns up."""
     found = HashTable()
     for evidence in case.evidence:
         if evidence.starts_found:
@@ -246,19 +423,40 @@ def findable_evidence(case):
     for record in case.records.in_order:
         if record.reveals is not None:
             found.put(record.reveals, True)
-    followed = HashTable()
+    for witness in case.witnesses:
+        for line in witness.tree.preorder():        # every answer can be heard
+            if line.reveals is not None:
+                found.put(line.reveals, True)
+    for connection in case.key_connections:
+        board = board_for(case, connection.board_kind)
+        if connection.reveals is not None and board.route(connection.first, connection.second).found():
+            found.put(connection.reveals, True)
+    used = HashTable()
     changed = True
     while changed:
         changed = False
         for lead in case.leads:
-            if followed.contains(lead.lead_id):
-                continue
-            if lead.unlocked_by is None or found.contains(lead.unlocked_by):
-                followed.put(lead.lead_id, True)
+            if not used.contains(lead.lead_id) and is_open(lead.unlocked_by, found):
+                used.put(lead.lead_id, True)
                 changed = True
                 for evidence_id in lead.reveals:
                     found.put(evidence_id, True)
+        for contradiction in case.contradictions:
+            if used.contains(contradiction.key()):
+                continue
+            first = case.timeline_by_id.get(contradiction.first_id)
+            second = case.timeline_by_id.get(contradiction.second_id)
+            if is_open(first.unlocked_by, found) and is_open(second.unlocked_by, found):
+                used.put(contradiction.key(), True)
+                changed = True
+                if contradiction.reveals is not None:
+                    found.put(contradiction.reveals, True)
     return found
+
+
+def is_open(unlocked_by, found):
+    """Is something with this unlocked_by available, given the clues found?"""
+    return unlocked_by is None or found.contains(unlocked_by)
 
 
 def check_solvable(case):

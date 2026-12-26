@@ -124,6 +124,22 @@
       "id": "E11", "name": "Front desk camera still", "kind": "Photo",
       "photo": "evidence/desk_camera.png",
       "description": "The camera above the front desk shows Leo Marsh at his desk from 21:05 until 22:03."
+    },
+    {
+      "id": "E12", "name": "Steward's account", "kind": "Statement",
+      "description": "Mrs. Pell, the dining room steward: Clara Voss finished her speech at 21:30 sharp and slipped out through the study door almost at once."
+    },
+    {
+      "id": "E13", "name": "Sister at the brokers", "kind": "Record",
+      "description": "Clara's sister, Rose Voss, works as a clerk at Haldane & Rook, the private art brokers."
+    },
+    {
+      "id": "E14", "name": "Study shortcut", "kind": "Map",
+      "description": "Through the study's side door, the dining room is only 2 minutes from the East Gallery. Through the galleries it takes 4."
+    },
+    {
+      "id": "E15", "name": "Clock and door", "kind": "Statement",
+      "description": "Ada Finch: the old study clock stops whenever someone slams the side door, because the door frame shakes the pendulum."
     }
   ],
 
@@ -195,15 +211,177 @@
      "note": "The camera shows Leo at his desk from 21:05 to 22:03."}
   ],
 
+  "timeline": [
+    {"id": "T9", "time": "21:40", "text": "The study clock stops", "source": "Stopped clock"},
+    {"id": "T2", "time": "20:00", "text": "The private viewing begins", "source": "Invitation"},
+    {"id": "T13", "time": "22:05", "text": "Leo finds the display case open", "source": "Leo's statement"},
+    {"id": "T7", "time": "21:30", "text": "The speech ends and dessert is served", "source": "Dining room steward"},
+    {"id": "T3", "time": "20:50", "text": "Leo leaves the front desk to check the fuse box", "source": "Leo's statement"},
+    {"id": "T11", "time": "21:45", "text": "Clara: 'I was still giving my speech'", "source": "Clara's statement"},
+    {"id": "T8", "time": "21:38", "text": "East Gallery alarm switched off with code CV-01", "source": "Alarm log", "unlocked_by": "E6"},
+    {"id": "T1", "time": "19:30", "text": "Master key M-1 signed out by C. Voss", "source": "Key cabinet log", "unlocked_by": "E4"},
+    {"id": "T10", "time": "21:41", "text": "Clara photographed at the study's side door", "source": "Iris's photo", "unlocked_by": "E9"},
+    {"id": "T5", "time": "21:05", "text": "Leo is back at the front desk", "source": "Desk camera", "unlocked_by": "E11"},
+    {"id": "T12", "time": "21:55", "text": "Iris books a taxi", "source": "Taxi booking", "unlocked_by": "E8"},
+    {"id": "T4", "time": "20:58", "text": "The gallery fuse is reset", "source": "Fuse box note", "unlocked_by": "E7"},
+    {"id": "T6", "time": "21:20", "text": "Victor and Ada sign the tasting sheet", "source": "Tasting sheet", "unlocked_by": "E10"}
+  ],
+
+  "contradictions": [
+    {"events": ["T7", "T11"], "reveals": "E12",
+     "note": "The speech ended at 21:30, not 21:45. Clara's alibi is a lie."},
+    {"events": ["T10", "T11"],
+     "note": "Iris's photo puts Clara at the study door at 21:41, while she claims she was still speaking."}
+  ],
+
+  "witnesses": [
+    {
+      "id": "W1", "name": "Edna Pell", "role": "Dining room steward", "photo": "suspects/edna_pell.png",
+      "dialogue": {
+        "line": "I ran the dining room all evening, detective. Ask what you like.",
+        "a": {
+          "ask": "When did Mrs. Voss finish her speech?",
+          "line": "Half past nine, sharp. Dessert went out straight after.", "reveals": "E12",
+          "a": {"ask": "Did she stay for dessert?",
+                "line": "No. She slipped out through the study door almost at once. I thought she felt unwell.",
+                "note": "The steward saw Clara leave through the study door at about 21:30."},
+          "b": {"ask": "Are you sure of the time?",
+                "line": "The dining room clock chimed the half hour as she sat down. I'd swear to it."}
+        },
+        "b": {
+          "ask": "Did anyone leave the dinner early?",
+          "line": "Mr. Hale went down for the wine tasting at twenty past nine, and the clockmaker went with him.",
+          "a": {"ask": "Did Mr. Hale come back up?",
+                "line": "Not while I was serving. The sommelier kept them busy until after ten."},
+          "b": {"ask": "What about the photographer?",
+                "line": "Miss Kane was in and out all night with her camera, but always in the West Gallery."}
+        }
+      }
+    },
+    {
+      "id": "W2", "name": "Ada Finch", "role": "Clockmaker and restorer", "photo": "suspects/ada_finch.png",
+      "dialogue": {
+        "line": "I've told the police everything. I was in the cellar with Mr. Hale.",
+        "a": {
+          "ask": "Tell me about the stopped clock in the study.",
+          "line": "That old clock stops whenever someone slams the study's side door. The frame shakes the pendulum. I've asked them to fix that door for years.",
+          "reveals": "E15",
+          "a": {"ask": "Who uses that side door?",
+                "line": "Staff, mostly. It's the quick way from the dining room to the East Gallery. The curator uses it all the time.",
+                "note": "Ada: the study side door is the curator's shortcut to the East Gallery."},
+          "b": {"ask": "Could someone stop the clock by hand?",
+                "line": "You'd have to open the case and hold the pendulum. Nobody does that at a party."}
+        },
+        "b": {
+          "ask": "Where is your repair key?",
+          "line": "In the key cabinet, signed in. I never take it home. Check the log.",
+          "a": {"ask": "Did you go upstairs at all?",
+                "line": "No. Mr. Hale and I didn't leave the cellar until the alarm went."},
+          "b": {"ask": "Who else has a key to that case?",
+                "line": "Only the curator. Her master key opens every case in the house.",
+                "note": "Ada: only the curator's master key opens the case besides her own repair key."}
+        }
+      }
+    },
+    {
+      "id": "W3", "name": "Leo Marsh", "role": "Night guard", "photo": "suspects/leo_marsh.png",
+      "dialogue": {
+        "line": "I know how it looks. I left my desk. But only for ten minutes, and long before the theft.",
+        "a": {
+          "ask": "When exactly did you leave your desk?",
+          "line": "Ten to nine. The lights were flickering, so the electrician and I reset the fuse. I was back by five past.",
+          "a": {"ask": "Can anyone confirm you were back?",
+                "line": "The camera above my desk records everything. Its stills are on the records computer.",
+                "note": "Leo: search the records computer for 'Front Desk Camera'."},
+          "b": {"ask": "Why didn't the alarm sound?",
+                "line": "It was switched off at 21:38 with a curator's code. Mine is G-14. I only used it to switch the alarm back on at 22:06, after I found the case open."}
+        },
+        "b": {
+          "ask": "Did you notice anything near the East Gallery?",
+          "line": "Around twenty to ten I heard the study door bang. I thought it was the wind.",
+          "a": {"ask": "Did you go and look?",
+                "line": "I couldn't leave the desk twice in one night. I stayed put. I wish I hadn't."},
+          "b": {"ask": "Who could open that case without breaking it?",
+                "line": "Someone with a key. Ms. Voss has the master key, and Ms. Finch has the repair key."}
+        }
+      }
+    }
+  ],
+
+  "people": [
+    {"name": "Edmund Harrow", "x": 430, "y": 86},
+    {"name": "Harrow Chronicle", "x": 740, "y": 86},
+    {"name": "Clara Voss", "x": 190, "y": 236, "suspect": "S1"},
+    {"name": "Leo Marsh", "x": 430, "y": 236, "suspect": "S4"},
+    {"name": "Iris Kane", "x": 700, "y": 236, "suspect": "S5"},
+    {"name": "Rose Voss", "x": 100, "y": 410},
+    {"name": "Edna Pell", "x": 560, "y": 396},
+    {"name": "Ada Finch", "x": 760, "y": 470, "suspect": "S3"},
+    {"name": "Haldane & Rook", "x": 170, "y": 590},
+    {"name": "Victor Hale", "x": 410, "y": 556, "suspect": "S2"},
+    {"name": "Sommelier", "x": 610, "y": 596}
+  ],
+
+  "relationships": [
+    {"from": "Clara Voss", "to": "Edmund Harrow", "label": "argued about pay"},
+    {"from": "Clara Voss", "to": "Rose Voss", "label": "sisters"},
+    {"from": "Rose Voss", "to": "Haldane & Rook", "label": "clerk there"},
+    {"from": "Victor Hale", "to": "Haldane & Rook", "label": "client"},
+    {"from": "Victor Hale", "to": "Sommelier", "label": "wine tasting"},
+    {"from": "Ada Finch", "to": "Sommelier", "label": "wine tasting"},
+    {"from": "Victor Hale", "to": "Ada Finch", "label": "music box"},
+    {"from": "Leo Marsh", "to": "Edmund Harrow", "label": "employer"},
+    {"from": "Clara Voss", "to": "Leo Marsh", "label": "colleagues"},
+    {"from": "Iris Kane", "to": "Harrow Chronicle", "label": "photographer"},
+    {"from": "Iris Kane", "to": "Edna Pell", "label": "photographed dinner"},
+    {"from": "Edna Pell", "to": "Clara Voss", "label": "served her table"},
+    {"from": "Edmund Harrow", "to": "Harrow Chronicle", "label": "press invitation"}
+  ],
+
+  "rooms": [
+    {"name": "Curator's Office", "x": 120, "y": 100},
+    {"name": "Foyer", "x": 340, "y": 100},
+    {"name": "Security Office", "x": 580, "y": 100},
+    {"name": "Dining Room", "x": 120, "y": 280},
+    {"name": "West Gallery", "x": 340, "y": 280},
+    {"name": "East Gallery", "x": 600, "y": 280},
+    {"name": "Study", "x": 340, "y": 430},
+    {"name": "Service Stairs", "x": 720, "y": 430},
+    {"name": "Workshop", "x": 500, "y": 590},
+    {"name": "Wine Cellar", "x": 720, "y": 590}
+  ],
+
+  "corridors": [
+    {"from": "Foyer", "to": "Curator's Office", "minutes": 2},
+    {"from": "Foyer", "to": "Security Office", "minutes": 1},
+    {"from": "Foyer", "to": "Dining Room", "minutes": 1},
+    {"from": "Foyer", "to": "West Gallery", "minutes": 1},
+    {"from": "West Gallery", "to": "East Gallery", "minutes": 2},
+    {"from": "Dining Room", "to": "Study", "minutes": 1},
+    {"from": "Study", "to": "East Gallery", "minutes": 1},
+    {"from": "East Gallery", "to": "Service Stairs", "minutes": 2},
+    {"from": "Service Stairs", "to": "Wine Cellar", "minutes": 2},
+    {"from": "Wine Cellar", "to": "Workshop", "minutes": 1}
+  ],
+
+  "key_connections": [
+    {"board": "people", "from": "Clara Voss", "to": "Haldane & Rook", "reveals": "E13",
+     "note": "Clara's sister Rose is a clerk at Haldane & Rook. Search the records for 'Haldane & Rook'."},
+    {"board": "map", "from": "Dining Room", "to": "East Gallery", "reveals": "E14",
+     "note": "Through the study, the dining room is just 2 minutes from the East Gallery."},
+    {"board": "map", "from": "Wine Cellar", "to": "East Gallery",
+     "note": "The wine cellar is 4 minutes from the East Gallery: too far to slip away between tasting courses."}
+  ],
+
   "solution": {
     "culprit": "S1",
     "motive": ["E5"],
     "means": ["E6", "E4"],
-    "opportunity": ["E9"],
+    "opportunity": ["E9", "E12"],
     "summary": "Clara Voss stole the Nightingale to sell it through Haldane & Rook.",
     "steps": [
       "19:30 - Clara signs out master key M-1, the only display key out all night (key cabinet log).",
-      "21:30 - Her speech ends fifteen minutes earlier than she claims. She slips into the study.",
+      "21:30 - Her speech ends fifteen minutes earlier than she claims (steward's account). She slips out through the study.",
       "21:38 - She switches off the East Gallery alarm with her own code, CV-01 (alarm log).",
       "21:40 - She pushes open the study's side door. The jolt stops the study clock at 21:40.",
       "21:41 - Iris's camera catches her in the doorway while photographing the West Gallery.",

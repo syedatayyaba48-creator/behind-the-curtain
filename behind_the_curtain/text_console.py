@@ -11,13 +11,13 @@ import sys
 
 from console import array_menu, linked_list_menu, stack_queue_menu, hash_table_menu
 from console import heap_menu, tree_menu, graph_menu, search_sort_menu
-from console import complexity_demo, rules_check, game_checks
+from console import complexity_demo, rules_check, game_checks, tool_checks, screen_checks
 from console.helpers import CheckReport, ask, pause, print_title
 
 
 def run_all_checks():
     """Run every self-check and the rules scan. Returns True if all passed."""
-    print_title("SELF-CHECKS  |  DSA library and game logic")
+    print_title("SELF-CHECKS  |  DSA library, game logic and screens")
     report = CheckReport()
     array_menu.run_checks(report)
     linked_list_menu.run_checks(report)
@@ -28,6 +28,8 @@ def run_all_checks():
     graph_menu.run_checks(report)
     search_sort_menu.run_checks(report)
     game_checks.run_checks(report)
+    tool_checks.run_checks(report)
+    screen_checks.run_checks(report)
     rules_check.run_checks(report)
     report.print_summary()
     return report.failed == 0
