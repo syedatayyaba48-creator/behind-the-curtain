@@ -37,7 +37,11 @@ class TimelineEvent:
 def minutes_from(time_text):
     """'21:45' -> 1305 (minutes since midnight). Raises ValueError if badly written."""
     hours, minutes = time_text.split(":")
-    return int(hours) * 60 + int(minutes)
+    hours = int(hours)
+    minutes = int(minutes)
+    if hours < 0 or hours > 23 or minutes < 0 or minutes > 59:
+        raise ValueError("no such time: " + time_text)
+    return hours * 60 + minutes
 
 
 def event_minutes(event):

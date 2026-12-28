@@ -48,9 +48,9 @@ class InterrogationScreen(Screen):
         elif self.ask_b.is_clicked(event):
             self.ask("b")
         elif self.go_back.is_clicked(event):
-            self.conversation.go_back()
+            self.app.investigation.back_a_question(self.conversation)
         elif self.start_over.is_clicked(event):
-            self.conversation.restart()
+            self.app.investigation.start_over(self.conversation)
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             witnesses = self.app.investigation.case.witnesses
             for number in range(witnesses.size):
@@ -63,8 +63,7 @@ class InterrogationScreen(Screen):
         line = investigation.ask_question(self.conversation, side)
         if line is None:
             return
-        for evidence in investigation.just_found:
-            self.app.notify("New evidence: " + evidence.name)
+        self.app.announce_new_evidence()
 
     # ----- drawing -----
 

@@ -24,7 +24,10 @@ from game.evidence import Evidence, EvidenceCatalog
 from game.interrogation import DialogueLine, Witness
 from game.investigation import Record, Lead, RecordsComputer
 from game.suspects import Suspect, SuspectList
-from game.timeline import TimelineEvent, Contradiction
+from game.timeline import TimelineEvent, Contradiction, minutes_from
+
+
+DEFAULT_PAR = 25        # used when a case file has no "par_actions"
 
 
 class CaseFileError(Exception):
@@ -44,6 +47,7 @@ class Case:
         self.date = ""
         self.briefing = Array()         # paragraphs of the story
         self.objective = ""
+        self.par_actions = DEFAULT_PAR       # actions a careful detective needs (scoring)
         self.suspects = SuspectList()
         self.evidence = EvidenceCatalog()
         self.records = None             # a RecordsComputer
@@ -93,6 +97,10 @@ def build_case(raw, source):
     case.objective = need_text(raw, "objective", source)
     case.location = optional_text(raw, "location")
     case.date = optional_text(raw, "date")
+    if raw.get("par_actions") is not None:
+        case.par_actions = need_number(raw, "par_actions", source)
+        if case.par_actions < 1:
+            raise CaseFileError(source + ": 'par_actions' must be at least 1")
     for paragraph in need_list(raw, "briefing", source):
         case.briefing.append(str(paragraph))
 
@@ -209,10 +217,18 @@ def read_solution(item, where):
 # ======================================================================
 
 def read_phase_5_sections(raw, case, source):
+    day_start = 0               # stories past midnight: earlier times count as the next day
+    if raw.get("day_starts_at") is not None:
+        try:
+            day_start = minutes_from(need_text(raw, "day_starts_at", source))
+        except ValueError:
+            raise CaseFileError(source + ": 'day_starts_at' must look like 18:00")
     position = 0
     for item in optional_list(raw, "timeline", source):
         position += 1
         event = read_event(item, f"{source}, timeline event {position}")
+        if event.minutes < day_start:
+            event.minutes += 24 * 60    # e.g. 00:10 comes after 23:58
         if case.timeline_by_id.contains(event.event_id):
             raise CaseFileError(f"{source}: two timeline events share the ID {event.event_id}")
         case.timeline.append(event)

@@ -10,7 +10,7 @@ the cases are sorted by their "number" field (with our merge sort).
   errors   Array of messages about case files that could not be loaded;
            a broken file is skipped so the rest of the game still runs
 
-Saving progress between runs arrives in Phase 6 (save.py).
+Progress (unlocked, solved, best score) is saved between runs by save.py.
 """
 
 import os
@@ -28,6 +28,8 @@ class CaseEntry:
         self.case = case
         self.unlocked = False
         self.solved = False
+        self.best_points = -1       # -1 until the case is solved
+        self.best_rank = ""
 
 
 def entry_number(entry):
@@ -93,3 +95,20 @@ class CaseManager:
                     following.unlocked = True
                     return following
         return None
+
+    def record_score(self, case_id, score):
+        """Keep a score if it beats the best one so far. Returns True if it
+        is a new best."""
+        entry = self.find(case_id)
+        if entry is None or score.points <= entry.best_points:
+            return False
+        entry.best_points = score.points
+        entry.best_rank = score.rank
+        return True
+
+    def unlock_after_solved(self):
+        """Make sure the case after every solved case is open (used after
+        loading a save, in case new case files were added since)."""
+        for position in range(self.entries.size - 1):
+            if self.entries.get(position).solved:
+                self.entries.get(position + 1).unlocked = True

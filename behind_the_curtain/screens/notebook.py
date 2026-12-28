@@ -14,7 +14,7 @@ import pygame
 
 from game.investigation import NOTEBOOK_SIZE
 from screens.base_screen import Screen
-from support import theme
+from support import audio, theme
 from support.button import Button
 from support.text_box import TextBox
 
@@ -87,12 +87,11 @@ class NotebookScreen(Screen):
         if text == "":
             self.app.notify("Type a note first.")
             return
-        if at_top:
-            self.app.investigation.add_note(text)
-            self.first = 0
-        elif not self.app.investigation.add_note_at_back(text):
+        if not self.app.investigation.write_note(text, at_top):
             self.app.notify(f"The notebook is full ({NOTEBOOK_SIZE} notes). Tear one out first.")
             return
+        if at_top:
+            self.first = 0
         self.writing.text = ""
 
     def tear(self, from_top):
@@ -100,6 +99,7 @@ class NotebookScreen(Screen):
         if text is None:
             self.app.notify("The notebook is empty.")
         else:
+            audio.play("paper")
             self.app.notify("Torn out: " + shorten(text, 50))
 
     # ----- drawing -----

@@ -54,9 +54,9 @@ class BriefingScreen(Screen):
         for paragraph in case.briefing:
             box = pygame.Rect(sheet.left + 44, y, sheet.width - 88, 200)
             y = theme.draw_wrapped(surface, paragraph, 19, theme.INK, box) + 10
-        if y + 128 <= sheet.bottom - 146:           # room for the suspects?
-            self.draw_suspects(surface, sheet.left + 44, y + 4)
-        objective = pygame.Rect(sheet.left + 44, sheet.bottom - 136, sheet.width - 88, 98)
+        objective = pygame.Rect(sheet.left + 44, sheet.bottom - 112, sheet.width - 88, 74)
+        if y + 126 <= objective.top - 4:            # room for the suspects?
+            self.draw_suspects(surface, sheet.left + 44, y + 2)
         pygame.draw.rect(surface, theme.PAPER_SHADE, objective, border_radius=4)
         pygame.draw.rect(surface, theme.BLOOD_RED, (objective.left, objective.top, 8, objective.height))
         theme.draw_text(surface, "OBJECTIVE", 15, theme.BLOOD_RED, (objective.left + 22, objective.top + 10),
@@ -74,8 +74,10 @@ class BriefingScreen(Screen):
     def draw_suspects(self, surface, left, top):
         """A row of small portraits: the persons of interest."""
         theme.draw_text(surface, "PERSONS OF INTEREST", 14, theme.FADED_INK, (left, top), "sans", True)
+        step = min(180, 892 // self.case.suspects.count())     # narrower with more suspects
         x = left
         for suspect in self.case.suspects:
-            theme.draw_portrait(surface, pygame.Rect(x, top + 24, 64, 78), suspect.photo, suspect.name)
-            theme.draw_text(surface, suspect.name, 15, theme.INK, (x, top + 106), "sans", True)
-            x += 180
+            theme.draw_portrait(surface, pygame.Rect(x, top + 22, 56, 64), suspect.photo, suspect.name)
+            theme.draw_wrapped(surface, suspect.name, 15, theme.INK,
+                               pygame.Rect(x, top + 90, step - 14, 40), "sans", True)
+            x += step

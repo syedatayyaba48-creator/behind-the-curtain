@@ -129,7 +129,10 @@ class CaseSelectScreen(Screen):
             theme.draw_text(surface, "LOCKED", 14, theme.CREAM, (photo.centerx, photo.bottom + 8),
                             "sans", True, "center")
         if entry.solved:
-            theme.draw_stamp(surface, "SOLVED", (rect.centerx - 12, rect.bottom - 24), theme.GREEN, 20)
+            stamp = "SOLVED"
+            if entry.best_rank != "":
+                stamp += "  " + entry.best_rank
+            theme.draw_stamp(surface, stamp, (rect.centerx - 12, rect.bottom - 24), theme.GREEN, 20)
 
     def draw_summary(self, surface):
         panel = pygame.Rect(150, 560, 980, 70)
@@ -141,6 +144,8 @@ class CaseSelectScreen(Screen):
             entry = self.app.cases.get(self.hovered)
             if entry.unlocked:
                 text = entry.case.tagline
+                if entry.best_rank != "":
+                    text += f"   (best: {entry.best_points} points, rank {entry.best_rank})"
                 color = theme.CREAM
             else:
                 text = "Locked. Solve the case before it to open this file."

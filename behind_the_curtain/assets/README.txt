@@ -7,6 +7,10 @@ backgrounds/desk.png          1280 x 720   dark wood desk behind the other scree
 backgrounds/evidence_board.png 1280 x 720  cork board on the left (about 860 x 672),
                                            dark wall on the right for the side panel
 
+Sounds (sounds/), made for this game. The game is silent without them:
+sounds/click.wav  clue.wav  hint.wav  wrong.wav  solved.wav  paper.wav
+sounds/music.ogg              the quiet background loop
+
 Optional, named in the case files (cases/*.json):
 suspects/<name>.png           portrait, about 180 x 220 (e.g. suspects/clara_voss.png)
 evidence/<name>.png           clue photo, about 552 x 250 (e.g. evidence/empty_case.png)

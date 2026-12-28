@@ -13,6 +13,7 @@
     "Five people had a reason and a chance. Each of them looks guilty. Only one of them is."
   ],
   "objective": "Find the thief. Accuse them with evidence that proves their motive, their means and their opportunity.",
+  "par_actions": 20,
 
   "suspects": [
     {

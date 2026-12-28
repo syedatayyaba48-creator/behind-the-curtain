@@ -13,6 +13,8 @@ Use it like this in a screen:
 
 import pygame
 
+from support import audio
+
 from support import theme
 
 
@@ -29,9 +31,12 @@ class Button:
         return self.enabled and self.rect.collidepoint(pygame.mouse.get_pos())
 
     def is_clicked(self, event):
-        """True when this event is a left click on the button."""
-        return (self.enabled and event.type == pygame.MOUSEBUTTONDOWN
-                and event.button == 1 and self.rect.collidepoint(event.pos))
+        """True when this event is a left click on the button (it clicks too)."""
+        clicked = (self.enabled and event.type == pygame.MOUSEBUTTONDOWN
+                   and event.button == 1 and self.rect.collidepoint(event.pos))
+        if clicked:
+            audio.play("click")
+        return clicked
 
     def draw(self, surface):
         hovered = self.is_hovered()

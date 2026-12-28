@@ -127,8 +127,7 @@ class EvidenceBoardScreen(Screen):
                            f"{self.route.distance} link(s), {graph.counter.total()} steps.")
         if investigation.connections_found.size > connections_before:
             self.result += " KEY CONNECTION: noted in your notebook."
-        for evidence in investigation.just_found:
-            self.app.notify("New evidence: " + evidence.name)
+        self.app.announce_new_evidence()
 
     def spot_at(self, point):
         if self.board is None:

@@ -6,12 +6,15 @@ hub.py - The investigation hub.
           inventory's doubly linked list (node.next / node.prev)
   right   the lead desk (circular queue of 3 folders, fed by the urgent
           priority queue and the routine queue) and the newest notes (deque)
+  top     the case, the evidence count, tries left, and a Hint button: a
+          hint costs points (see game/hints.py and game/scoring.py)
 """
 
 import pygame
 
+from game.scoring import HINT_PENALTY
 from screens.base_screen import Screen
-from support import theme
+from support import audio, theme
 from support.button import Button
 
 
@@ -33,6 +36,9 @@ class HubScreen(Screen):
         self.previous = Button("< Back", (354, 640, 150, 46), "quiet")
         self.next = Button("Next >", (756, 640, 150, 46), "quiet")
         self.follow = Button("Follow the first lead", (962, 374, 278, 40), size=18)
+        self.hint = Button(f"Hint  (-{HINT_PENALTY})", (1100, 24, 148, 44), "quiet", 18)
+        self.got_it = Button("Got it", (560, 470, 160, 46), size=20)
+        self.hint_text = ""         # the hint on show ("" when none)
         self.viewing = None         # the node of the clue on show
         self.seen_count = 0         # clues found when we last looked
 
@@ -45,7 +51,14 @@ class HubScreen(Screen):
         self.seen_count = inventory.count()
 
     def handle_event(self, event):
-        if self.suspects.is_clicked(event):
+        if self.hint_text != "":            # a hint card is open: only "Got it" works
+            if self.got_it.is_clicked(event):
+                self.hint_text = ""
+            return
+        if self.hint.is_clicked(event):
+            self.hint_text = self.app.investigation.ask_for_hint()
+            audio.play("hint")
+        elif self.suspects.is_clicked(event):
             self.app.open_suspects()
         elif self.search.is_clicked(event):
             self.app.open_search_lab()
@@ -81,8 +94,7 @@ class HubScreen(Screen):
             self.app.notify("No leads left on the desk.")
             return
         self.app.notify("Lead followed: " + lead.title)
-        for evidence in investigation.just_found:
-            self.app.notify("New evidence: " + evidence.name)
+        self.app.announce_new_evidence()
         if investigation.just_found.size > 0:
             self.viewing = investigation.inventory.viewer.tail
             self.seen_count = investigation.inventory.count()
@@ -97,14 +109,31 @@ class HubScreen(Screen):
         self.draw_clue_viewer(surface, investigation)
         self.draw_lead_desk(surface, investigation)
         self.draw_notes(surface, investigation)
+        if self.hint_text != "":
+            self.draw_hint(surface)
+
+    def draw_hint(self, surface):
+        shade = pygame.Surface((theme.WIDTH, theme.HEIGHT), pygame.SRCALPHA)
+        shade.fill((0, 0, 0, 150))
+        surface.blit(shade, (0, 0))
+        card = pygame.Rect(390, 210, 500, 330)
+        theme.draw_paper(surface, card)
+        theme.draw_text(surface, "HINT", 24, theme.BLOOD_RED, (card.left + 30, card.top + 24), bold=True)
+        theme.draw_text(surface, f"-{HINT_PENALTY} points. It is in your notebook too.", 14, theme.FADED_INK,
+                        (card.right - 30, card.top + 32), "sans", align="right")
+        theme.draw_wrapped(surface, self.hint_text, 21, theme.INK,
+                           pygame.Rect(card.left + 30, card.top + 76, card.width - 60, 170))
+        self.got_it.draw(surface)
 
     def draw_top_bar(self, surface, investigation):
         bar = pygame.Rect(24, 16, 1232, 60)
         theme.draw_panel(surface, bar)
         theme.draw_text(surface, investigation.case.title, 26, theme.OLD_GOLD, (48, 28), bold=True)
         stats = (f"Evidence {investigation.inventory.count()} of {investigation.case.evidence.count()}"
-                 f"     Tries left {investigation.tries_left()}")
-        theme.draw_text(surface, stats, 19, theme.CREAM, (1232, 34), "sans", align="right")
+                 f"     Tries left {investigation.tries_left()}     Hints {investigation.hints_used}")
+        theme.draw_text(surface, stats, 19, theme.CREAM, (1080, 34), "sans", align="right")
+        self.hint.enabled = not investigation.is_over()
+        self.hint.draw(surface)
 
     def draw_tools(self, surface):
         theme.draw_panel(surface, pygame.Rect(24, 92, 290, 612))

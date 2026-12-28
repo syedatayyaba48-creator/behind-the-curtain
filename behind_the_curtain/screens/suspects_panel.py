@@ -9,7 +9,8 @@ from screens.base_screen import Screen
 from support import theme
 from support.button import Button
 
-ROW_HEIGHT = 122
+ROW_HEIGHT = 122            # rows shrink when a case has more than five suspects
+LIST_HEIGHT = 610
 
 
 class SuspectsScreen(Screen):
@@ -19,7 +20,8 @@ class SuspectsScreen(Screen):
         self.chosen = 0             # position of the suspect being read
 
     def row_rect(self, position):
-        return pygame.Rect(40, 76 + position * ROW_HEIGHT, 348, ROW_HEIGHT - 12)
+        step = min(ROW_HEIGHT, LIST_HEIGHT // self.app.investigation.case.suspects.count())
+        return pygame.Rect(40, 76 + position * step, 348, step - 12)
 
     def handle_event(self, event):
         if self.back.is_clicked(event):
@@ -47,12 +49,12 @@ class SuspectsScreen(Screen):
             pygame.draw.rect(surface, theme.OLD_GOLD, row, width=2, border_radius=8)
         elif row.collidepoint(pygame.mouse.get_pos()):
             pygame.draw.rect(surface, theme.MUTED, row, width=1, border_radius=8)
-        theme.draw_portrait(surface, pygame.Rect(row.left + 10, row.top + 10, 74, 90),
+        theme.draw_portrait(surface, pygame.Rect(row.left + 10, row.top + 8, 74, row.height - 16),
                             suspect.photo, suspect.name)
-        theme.draw_text(surface, suspect.name, 22, theme.CREAM, (row.left + 100, row.top + 18), bold=True)
-        theme.draw_text(surface, suspect.role, 15, theme.MUTED, (row.left + 100, row.top + 50), "sans")
+        theme.draw_text(surface, suspect.name, 22, theme.CREAM, (row.left + 100, row.top + 14), bold=True)
+        theme.draw_text(surface, suspect.role, 15, theme.MUTED, (row.left + 100, row.top + 44), "sans")
         if investigation.is_cleared(suspect.suspect_id):
-            theme.draw_stamp(surface, "CLEARED", (row.left + 160, row.top + 86), theme.GREEN, 15)
+            theme.draw_stamp(surface, "CLEARED", (row.left + 160, row.bottom - 22), theme.GREEN, 15)
 
     def draw_file(self, surface, suspect, investigation):
         sheet = pygame.Rect(424, 24, 832, 608)

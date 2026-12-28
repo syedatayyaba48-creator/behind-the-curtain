@@ -16,7 +16,9 @@ Investigation    everything that changes while you play one case: clues
                  found, leads, notebook (Deque, with a Stack to undo tearing
                  out notes), trail of actions (SinglyLinkedList), the timeline
                  wall, conversations with witnesses, routes found on the
-                 evidence board, and the accusation rules
+                 evidence board, hints, and the accusation rules
+JournalEntry     one thing the player did. The journal (an Array of them)
+                 is what save.py stores: replaying it rebuilds the game.
 """
 
 from dsa.array import Array
@@ -29,6 +31,7 @@ from dsa.stack_queue import Queue, CircularQueue, Deque, Stack
 from dsa.trees import BinarySearchTree, AVLTree
 from game.accusation import AccusationRules
 from game.evidence import EvidenceInventory
+from game.hints import next_hint
 from game.interrogation import Conversation
 from game.timeline import TimelineWall
 
@@ -172,6 +175,18 @@ class LeadDesk:
         return len(self.routine) + len(self.urgent)
 
 
+class JournalEntry:
+    """One action the player took, with up to four details (all text).
+    For example ("search", "Iris Kane", "binary") or ("ask", "W1", "a")."""
+
+    def __init__(self, kind, first="", second="", third="", fourth=""):
+        self.kind = kind
+        self.first = first
+        self.second = second
+        self.third = third
+        self.fourth = fourth
+
+
 class TornNote:
     """A note torn out of the notebook, kept so it can be put back (undo)."""
 
@@ -198,6 +213,9 @@ class Investigation:
         self.conversations = HashTable()    # witness ID -> Conversation
         self.connections_found = HashTable()
         self.torn_notes = Stack()           # torn-out notes, latest on top (undo)
+        self.journal = Array()              # JournalEntry for every player action
+        self.hints_used = 0
+        self.hint_levels = HashTable()      # clue ID -> hints given about it
         for evidence in case.evidence:
             if evidence.starts_found:
                 self.discover(evidence.evidence_id, "at the crime scene")
@@ -213,6 +231,10 @@ class Investigation:
     def log(self, text):
         """Add one line to the trail of actions (a singly linked list)."""
         self.trail.add_last(text)
+
+    def remember(self, kind, first="", second="", third="", fourth=""):
+        """Write a player action in the journal, so a save can replay it."""
+        self.journal.append(JournalEntry(kind, first, second, third, fourth))
 
     def add_note(self, text):
         """Write a note at the front of the notebook. When it is full, the
@@ -250,6 +272,7 @@ class Investigation:
         method = "linear"
         if use_binary:
             method = "binary"
+        self.remember("search", name, method)
         self.log(f"Searched the records for '{name.strip()}' ({method} search): "
                  f"{records.size} found")
         for record in records:
@@ -262,6 +285,10 @@ class Investigation:
         self.just_found = Array()
         self.actions += 1
         record = self.case.records.look_up(number, balanced)
+        tree = "bst"
+        if balanced:
+            tree = "avl"
+        self.remember("lookup", str(number), tree)
         if record is None:
             self.log(f"Looked up record #{number}: no such record")
             return None
@@ -280,6 +307,7 @@ class Investigation:
         if lead is None:
             return None
         self.actions += 1
+        self.remember("follow")
         self.log("Followed the lead: " + lead.title)
         if lead.note != "":
             self.add_note(lead.note)
@@ -291,8 +319,18 @@ class Investigation:
     def postpone_lead(self):
         lead = self.leads.postpone()
         if lead is not None:
+            self.remember("postpone")
             self.log("Postponed the lead: " + lead.title)
         return lead
+
+    def fill_lead_desk(self):
+        """Move waiting leads onto the desk. Returns how many moved."""
+        before = len(self.leads.desk)
+        self.leads.fill()
+        moved = len(self.leads.desk) - before
+        if moved > 0:
+            self.remember("fill")
+        return moved
 
     # ----- Notebook -----
 
@@ -303,14 +341,28 @@ class Investigation:
         self.notebook.add_back(text)
         return True
 
+    def write_note(self, text, at_top):
+        """A note the player writes (at the top or the bottom). Returns False
+        if a note at the bottom does not fit."""
+        if at_top:
+            self.add_note(text)
+            self.remember("note", text, "top")
+            return True
+        if not self.add_note_at_back(text):
+            return False
+        self.remember("note", text, "bottom")
+        return True
+
     def tear_out(self, from_front):
         """Remove the newest (front) or oldest (back) note. Returns its text."""
         if self.notebook.is_empty():
             return None
         if from_front:
             text = self.notebook.remove_front()
+            self.remember("tear", "top")
         else:
             text = self.notebook.remove_back()
+            self.remember("tear", "bottom")
         self.torn_notes.push(TornNote(text, from_front))
         return text
 
@@ -320,6 +372,7 @@ class Investigation:
         if self.torn_notes.is_empty():
             return False
         torn = self.torn_notes.pop()
+        self.remember("untear")
         if torn.from_front:
             self.notebook.add_front(torn.text)
         else:
@@ -332,6 +385,7 @@ class Investigation:
         """Sort the wall by time. Returns the StepCounter of that sort."""
         self.just_found = Array()
         self.actions += 1
+        self.remember("sort", algorithm)
         counter = self.timeline.sort(algorithm, moves)
         self.log(f"Sorted the timeline wall with {algorithm} sort "
                  f"({counter.comparisons} comparisons)")
@@ -345,6 +399,7 @@ class Investigation:
         if one == other:
             return "Pick two different events."
         self.actions += 1
+        self.remember("expose", one, other)
         contradiction = self.timeline.find_contradiction(one, other)
         if contradiction is None:
             self.log("Checked two events: no contradiction")
@@ -369,6 +424,7 @@ class Investigation:
             witness = self.case.witness_by_id.get(witness_id)
             conversation = Conversation(witness)
             self.conversations.put(witness_id, conversation)
+            self.remember("talk", witness_id)
             self.log("Started questioning " + witness.name)
         return conversation
 
@@ -382,6 +438,7 @@ class Investigation:
         first_time = not conversation.heard.contains(child.value.code)
         line = conversation.ask(side)
         self.actions += 1
+        self.remember("ask", conversation.witness.witness_id, side)
         self.log(f"Asked {conversation.witness.name}: {line.ask}")
         if first_time:
             if line.note != "":
@@ -390,6 +447,20 @@ class Investigation:
                 self.discover(line.reveals, "questioning " + conversation.witness.name)
         return line
 
+    def back_a_question(self, conversation):
+        """Go back to the question before (pops the conversation's stack)."""
+        if conversation.go_back():
+            self.remember("back", conversation.witness.witness_id)
+            return True
+        return False
+
+    def start_over(self, conversation):
+        """Back to the witness's opening statement."""
+        if conversation.earlier.is_empty():
+            return
+        conversation.restart()
+        self.remember("restart", conversation.witness.witness_id)
+
     # ----- Evidence board -----
 
     def trace_route(self, board, start, goal):
@@ -397,6 +468,7 @@ class Investigation:
         for the map). A key connection proves its clue. Returns a PathResult."""
         self.just_found = Array()
         self.actions += 1
+        self.remember("route", board.kind, start, goal)
         result = board.route(start, goal)
         self.log(f"Traced a route from {start} to {goal}: {result}")
         if not result.found():
@@ -417,11 +489,31 @@ class Investigation:
         """Judge an accusation (see accusation.py) and return the Verdict."""
         self.just_found = Array()
         verdict = self.rules.judge(accusation, self.case, self.inventory)
+        self.remember("accuse", text_or_empty(accusation.suspect_id), text_or_empty(accusation.motive),
+                      text_or_empty(accusation.means), text_or_empty(accusation.opportunity))
         if verdict.outcome != "rejected":
             self.actions += 1
             suspect = self.case.suspects.get(accusation.suspect_id)
             self.log("Accused " + suspect.name + ": " + verdict.headline)
         return verdict
+
+    # ----- Hints -----
+
+    def ask_for_hint(self):
+        """A hint about what to do next (each one costs points: see
+        scoring.py). The first hint about a clue names the tool to use;
+        asking again says exactly what to do. Returns the hint's text."""
+        hint = next_hint(self)
+        times = self.hint_levels.get(hint.target, 0) + 1
+        self.hint_levels.put(hint.target, times)
+        self.hints_used += 1
+        self.remember("hint")
+        text = hint.short
+        if times > 1:
+            text = hint.full
+        self.log("Asked for a hint")
+        self.add_note("Hint: " + text)
+        return text
 
     def is_cleared(self, suspect_id):
         return self.rules.is_cleared(suspect_id)
@@ -431,3 +523,10 @@ class Investigation:
 
     def tries_left(self):
         return self.rules.tries_left
+
+
+def text_or_empty(value):
+    """Journal entries hold text: an empty slot (None) is written as ""."""
+    if value is None:
+        return ""
+    return value

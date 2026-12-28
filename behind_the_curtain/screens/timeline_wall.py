@@ -132,8 +132,7 @@ class TimelineWallScreen(Screen):
             return
         investigation = self.app.investigation
         self.message = investigation.expose_contradiction(self.selected[0], self.selected[1])
-        for evidence in investigation.just_found:
-            self.app.notify("New evidence: " + evidence.name)
+        self.app.announce_new_evidence()
         self.display = investigation.timeline.cards.copy()     # a new clue may pin a new event
 
     # ----- animation -----

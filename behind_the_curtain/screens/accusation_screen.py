@@ -40,7 +40,9 @@ class AccusationScreen(Screen):
     # ----- where things are -----
 
     def suspect_rect(self, position):
-        return pygame.Rect(36, 64 + position * 92, 276, 84)
+        """Rows shrink when a case has more than five suspects."""
+        step = min(92, 460 // self.app.investigation.case.suspects.count())
+        return pygame.Rect(36, 64 + position * step, 276, step - 8)
 
     def slot_rect(self, position):
         return pygame.Rect(344 + position * 308, 24, 296, 236)
@@ -148,7 +150,7 @@ class AccusationScreen(Screen):
                 pygame.draw.rect(surface, theme.OLD_GOLD, row, width=2, border_radius=8)
             elif row.collidepoint(pygame.mouse.get_pos()) and not cleared:
                 pygame.draw.rect(surface, theme.MUTED, row, width=1, border_radius=8)
-            theme.draw_portrait(surface, pygame.Rect(row.left + 8, row.top + 8, 56, 68),
+            theme.draw_portrait(surface, pygame.Rect(row.left + 8, row.top + 6, 56, row.height - 12),
                                 suspect.photo, suspect.name)
             color = theme.MUTED if cleared else theme.CREAM
             theme.draw_text(surface, suspect.name, 19, color, (row.left + 76, row.top + 14), bold=True)

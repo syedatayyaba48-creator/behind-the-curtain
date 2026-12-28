@@ -33,13 +33,10 @@ class LeadDeskScreen(Screen):
 
     def handle_event(self, event):
         investigation = self.app.investigation
-        desk = investigation.leads
         if self.back.is_clicked(event):
             self.app.go_back()
         elif self.fill.is_clicked(event):
-            before = len(desk.desk)
-            desk.fill()
-            moved = len(desk.desk) - before
+            moved = investigation.fill_lead_desk()
             if moved == 0:
                 self.app.notify("Nothing moved: the desk is full or no leads are waiting.")
             else:
@@ -50,8 +47,7 @@ class LeadDeskScreen(Screen):
                 self.app.notify("No leads left to follow.")
                 return
             self.app.notify("Lead followed: " + lead.title)
-            for evidence in investigation.just_found:
-                self.app.notify("New evidence: " + evidence.name)
+            self.app.announce_new_evidence()
         elif self.postpone.is_clicked(event):
             lead = investigation.postpone_lead()
             if lead is not None:

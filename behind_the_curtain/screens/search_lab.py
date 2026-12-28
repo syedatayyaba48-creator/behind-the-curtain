@@ -78,8 +78,7 @@ class SearchLabScreen(Screen):
         self.announce_new_evidence()
 
     def announce_new_evidence(self):
-        for evidence in self.app.investigation.just_found:
-            self.app.notify("New evidence: " + evidence.name)
+        self.app.announce_new_evidence()
 
     # ----- drawing -----
 
