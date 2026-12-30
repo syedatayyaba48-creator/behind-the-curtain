@@ -109,125 +109,362 @@
       "id": "E3",
       "name": "Collector's letter",
       "kind": "Document",
-      "description": "Count Varga to the hotel's owner: 'Your refusal is an insult. One way or another, that mask will be mine.'"
+      "description": "Count Varga to the hotel's owner: 'Your refusal is an insult. One way or another, that mask will be mine.'",
+      "photo": "evidence/collector_letter.png"
     },
     {
       "id": "E4",
       "name": "Warning letter",
       "kind": "Document",
-      "description": "The hotel to Marco Bellini: 'One more late arrival and you will be dismissed.'"
+      "description": "The hotel to Marco Bellini: 'One more late arrival and you will be dismissed.'",
+      "photo": "evidence/warning_letter.png"
     },
     {
       "id": "E5",
       "name": "Valuation notes",
       "kind": "Record",
-      "description": "Ingrid's working notes, filed by mistake with her report: 'True Colombian emeralds, worth 2 million at least. Report 200,000 to keep the insurance low.'"
+      "description": "Ingrid's working notes, filed by mistake with her report: 'True Colombian emeralds, worth 2 million at least. Report 200,000 to keep the insurance low.'",
+      "photo": "evidence/valuation_notes.png"
     },
     {
       "id": "E6",
       "name": "Key copy receipt",
       "kind": "Record",
-      "description": "Ritter Locksmiths: one copy of a small brass cabinet key, cut for I. Holm on 4 December."
+      "description": "Ritter Locksmiths: one copy of a small brass cabinet key, cut for I. Holm on 4 December.",
+      "photo": "evidence/key_receipt.png"
     },
     {
       "id": "E7",
       "name": "Cabinet loan log",
       "kind": "Document",
-      "description": "The hotel lent the cabinet and its key to Holm Jewellers for the valuation, from 3 to 4 December."
+      "description": "The hotel lent the cabinet and its key to Holm Jewellers for the valuation, from 3 to 4 December.",
+      "photo": "evidence/loan_log.png"
     },
     {
       "id": "E8",
       "name": "Cloakroom ticket",
       "kind": "Document",
-      "description": "Ticket 112, Mrs. I. Holm: plain black mask left at 21:10 and collected at 23:45. Handbag left at 00:05."
+      "description": "Ticket 112, Mrs. I. Holm: plain black mask left at 21:10 and collected at 23:45. Handbag left at 00:05.",
+      "photo": "evidence/cloakroom_ticket.png"
     },
     {
       "id": "E9",
       "name": "Nephew's confession",
       "kind": "Statement",
-      "description": "Tobias Holm: 'From ten to midnight until a quarter past, I wore Aunt Ingrid's silver fox mask. She said it was a joke on the Count.'"
+      "description": "Tobias Holm: 'From ten to midnight until a quarter past, I wore Aunt Ingrid's silver fox mask. She said it was a joke on the Count.'",
+      "photo": "evidence/nephew_confession.png"
     },
     {
       "id": "E10",
       "name": "Band set list",
       "kind": "Document",
-      "description": "New Year's Eve: the band's break from 23:45 to 00:10. The midnight waltz began at 00:10."
+      "description": "New Year's Eve: the band's break from 23:45 to 00:10. The midnight waltz began at 00:10.",
+      "photo": "evidence/set_list.png"
     },
     {
       "id": "E11",
       "name": "Plant room door log",
       "kind": "Record",
-      "description": "Badge B-7 (Beatrix Lowe) left the basement plant room at 23:59."
+      "description": "Badge B-7 (Beatrix Lowe) left the basement plant room at 23:59.",
+      "photo": "evidence/plant_door_log.png"
     },
     {
       "id": "E12",
       "name": "Terrace door log",
       "kind": "Record",
-      "description": "Terrace doors locked at 23:30. Unlocked at 00:05 by M. Bellini to let Count Varga in."
+      "description": "Terrace doors locked at 23:30. Unlocked at 00:05 by M. Bellini to let Count Varga in.",
+      "photo": "evidence/terrace_log.png"
     },
     {
       "id": "E13",
       "name": "The apprentice's father",
       "kind": "Record",
-      "description": "Ingrid's apprentice, Anton Ritter, is the son of the owner of Ritter Locksmiths."
+      "description": "Ingrid's apprentice, Anton Ritter, is the son of the owner of Ritter Locksmiths.",
+      "photo": "evidence/apprentice_record.png"
     },
     {
       "id": "E14",
       "name": "Service corridor shortcut",
       "kind": "Map",
-      "description": "Through the staff door and the service corridor, the cloakroom is only 2 minutes from the Mirror Room, past the east-wing breaker."
+      "description": "Through the staff door and the service corridor, the cloakroom is only 2 minutes from the Mirror Room, past the east-wing breaker.",
+      "photo": "evidence/corridor_map.png"
     },
     {
       "id": "E15",
       "name": "Kitchen order sheet",
       "kind": "Document",
-      "description": "Champagne counted by D. Moreau at 23:55 and 00:05. Fresh tray to M. Bellini at 23:57; the tray was dropped in the ballroom when the lights failed."
+      "description": "Champagne counted by D. Moreau at 23:55 and 00:05. Fresh tray to M. Bellini at 23:57; the tray was dropped in the ballroom when the lights failed.",
+      "photo": "evidence/kitchen_sheet.png"
     }
   ],
   "records": [
-    {"number": 3001, "subject": "Ingrid Holm", "kind": "Supplier file", "text": "Jeweller, Holm Jewellers, Kaiser Lane. Valued the Emerald Mask for the hotel on 3 and 4 December."},
-    {"number": 3002, "subject": "Holm Jewellers", "kind": "Insurance file", "text": "The valuation report for the Emerald Mask, with the jeweller's working notes attached.", "reveals": "E5"},
-    {"number": 3003, "subject": "Ritter Locksmiths", "kind": "Order book", "text": "The locksmith's order book for December.", "reveals": "E6"},
-    {"number": 3004, "subject": "Cloakroom", "kind": "Ticket book", "text": "Cloakroom tickets issued tonight, with times in and out.", "reveals": "E8"},
-    {"number": 3005, "subject": "Delphine Moreau", "kind": "Staff file", "text": "Events manager. Keeps the display cabinet key on the chain at her belt."},
-    {"number": 3006, "subject": "Count Leopold Varga", "kind": "Guest file", "text": "Regular guest. His letters to the owner are on file.", "reveals": "E3"},
-    {"number": 3007, "subject": "Marco Bellini", "kind": "Staff file", "text": "Waiter. A written warning is on file.", "reveals": "E4"},
-    {"number": 3008, "subject": "Silas Wren", "kind": "Contract", "text": "Band leader. Tonight's set list is attached to his contract.", "reveals": "E10"},
-    {"number": 3009, "subject": "Beatrix Lowe", "kind": "Staff file", "text": "Hotel electrician. Staff badge B-7."},
-    {"number": 3010, "subject": "Plant Room", "kind": "Door log", "text": "Badge readings on the basement plant room door.", "reveals": "E11"},
-    {"number": 3011, "subject": "Albrecht Stein", "kind": "Owner's file", "text": "Owner of the Hotel Belvedere. Lent Silas Wren 8,000 for new instruments."},
-    {"number": 3012, "subject": "Tobias Holm", "kind": "Guest file", "text": "Nephew of Ingrid Holm. Hired a green harlequin mask from the costume desk."},
-    {"number": 3013, "subject": "Anton Ritter", "kind": "Supplier file", "text": "Apprentice at Holm Jewellers since 2023."},
-    {"number": 3014, "subject": "Terrace", "kind": "Door log", "text": "Electronic lock on the terrace doors.", "reveals": "E12"},
-    {"number": 3015, "subject": "Kitchen", "kind": "Order sheet", "text": "Champagne service for the midnight toast.", "reveals": "E15"}
+    {
+      "number": 3001,
+      "subject": "Ingrid Holm",
+      "kind": "Supplier file",
+      "text": "Jeweller, Holm Jewellers, Kaiser Lane. Valued the Emerald Mask for the hotel on 3 and 4 December."
+    },
+    {
+      "number": 3002,
+      "subject": "Holm Jewellers",
+      "kind": "Insurance file",
+      "text": "The valuation report for the Emerald Mask, with the jeweller's working notes attached.",
+      "reveals": "E5"
+    },
+    {
+      "number": 3003,
+      "subject": "Ritter Locksmiths",
+      "kind": "Order book",
+      "text": "The locksmith's order book for December.",
+      "reveals": "E6"
+    },
+    {
+      "number": 3004,
+      "subject": "Cloakroom",
+      "kind": "Ticket book",
+      "text": "Cloakroom tickets issued tonight, with times in and out.",
+      "reveals": "E8"
+    },
+    {
+      "number": 3005,
+      "subject": "Delphine Moreau",
+      "kind": "Staff file",
+      "text": "Events manager. Keeps the display cabinet key on the chain at her belt."
+    },
+    {
+      "number": 3006,
+      "subject": "Count Leopold Varga",
+      "kind": "Guest file",
+      "text": "Regular guest. His letters to the owner are on file.",
+      "reveals": "E3"
+    },
+    {
+      "number": 3007,
+      "subject": "Marco Bellini",
+      "kind": "Staff file",
+      "text": "Waiter. A written warning is on file.",
+      "reveals": "E4"
+    },
+    {
+      "number": 3008,
+      "subject": "Silas Wren",
+      "kind": "Contract",
+      "text": "Band leader. Tonight's set list is attached to his contract.",
+      "reveals": "E10"
+    },
+    {
+      "number": 3009,
+      "subject": "Beatrix Lowe",
+      "kind": "Staff file",
+      "text": "Hotel electrician. Staff badge B-7."
+    },
+    {
+      "number": 3010,
+      "subject": "Plant Room",
+      "kind": "Door log",
+      "text": "Badge readings on the basement plant room door.",
+      "reveals": "E11"
+    },
+    {
+      "number": 3011,
+      "subject": "Albrecht Stein",
+      "kind": "Owner's file",
+      "text": "Owner of the Hotel Belvedere. Lent Silas Wren 8,000 for new instruments."
+    },
+    {
+      "number": 3012,
+      "subject": "Tobias Holm",
+      "kind": "Guest file",
+      "text": "Nephew of Ingrid Holm. Hired a green harlequin mask from the costume desk."
+    },
+    {
+      "number": 3013,
+      "subject": "Anton Ritter",
+      "kind": "Supplier file",
+      "text": "Apprentice at Holm Jewellers since 2023."
+    },
+    {
+      "number": 3014,
+      "subject": "Terrace",
+      "kind": "Door log",
+      "text": "Electronic lock on the terrace doors.",
+      "reveals": "E12"
+    },
+    {
+      "number": 3015,
+      "subject": "Kitchen",
+      "kind": "Order sheet",
+      "text": "Champagne service for the midnight toast.",
+      "reveals": "E15"
+    }
   ],
   "leads": [
-    {"id": "L1", "title": "Inspect the breaker box", "urgency": 5, "text": "The lights did not fail by themselves. Who could have switched off the east wing?", "note": "The breaker was thrown by hand. The plant room's door log will show where the electrician was: search for 'Plant Room'."},
-    {"id": "L2", "title": "Trace the cabinet key", "urgency": 4, "text": "The cabinet was opened with a key. Where has that key been?", "reveals": ["E7"], "note": "Last month the hotel lent the cabinet and its key to Holm Jewellers for a whole day."},
-    {"id": "L3", "title": "Check the terrace", "urgency": 0, "text": "The Count says he was on the terrace. Can anyone confirm it?", "note": "The terrace doors have an electronic lock. Search the records for 'Terrace'."},
-    {"id": "L4", "title": "Ask the kitchen staff", "urgency": 2, "text": "Who came and went through the kitchen around midnight?", "reveals": ["E15"], "note": "The kitchen sheet places Delphine in the kitchen, and Marco with a fresh tray at 23:57."},
-    {"id": "L5", "title": "Talk to the cloakroom", "urgency": 3, "unlocked_by": "E7", "text": "Ingrid had the key for a day. Did anyone see her moving about tonight?", "note": "The cloakroom attendant, Ruth Abara, remembers every coat. Question her."},
-    {"id": "L6", "title": "Look into the collector", "urgency": 1, "unlocked_by": "E3", "text": "Count Varga swore the mask would be his. Where was he in the dark?", "reveals": ["E12"], "note": "The terrace doors locked behind the Count at 23:30."},
-    {"id": "L7", "title": "Visit Ritter Locksmiths", "urgency": 2, "unlocked_by": "E13", "text": "Ingrid's apprentice is the locksmith's son. Has the shop cut any keys for her?", "note": "The locksmith's order book is on the records computer. Search for 'Ritter Locksmiths'."}
+    {
+      "id": "L1",
+      "title": "Inspect the breaker box",
+      "urgency": 5,
+      "text": "The lights did not fail by themselves. Who could have switched off the east wing?",
+      "note": "The breaker was thrown by hand. The plant room's door log will show where the electrician was: search for 'Plant Room'."
+    },
+    {
+      "id": "L2",
+      "title": "Trace the cabinet key",
+      "urgency": 4,
+      "text": "The cabinet was opened with a key. Where has that key been?",
+      "reveals": [
+        "E7"
+      ],
+      "note": "Last month the hotel lent the cabinet and its key to Holm Jewellers for a whole day."
+    },
+    {
+      "id": "L3",
+      "title": "Check the terrace",
+      "urgency": 0,
+      "text": "The Count says he was on the terrace. Can anyone confirm it?",
+      "note": "The terrace doors have an electronic lock. Search the records for 'Terrace'."
+    },
+    {
+      "id": "L4",
+      "title": "Ask the kitchen staff",
+      "urgency": 2,
+      "text": "Who came and went through the kitchen around midnight?",
+      "reveals": [
+        "E15"
+      ],
+      "note": "The kitchen sheet places Delphine in the kitchen, and Marco with a fresh tray at 23:57."
+    },
+    {
+      "id": "L5",
+      "title": "Talk to the cloakroom",
+      "urgency": 3,
+      "unlocked_by": "E7",
+      "text": "Ingrid had the key for a day. Did anyone see her moving about tonight?",
+      "note": "The cloakroom attendant, Ruth Abara, remembers every coat. Question her."
+    },
+    {
+      "id": "L6",
+      "title": "Look into the collector",
+      "urgency": 1,
+      "unlocked_by": "E3",
+      "text": "Count Varga swore the mask would be his. Where was he in the dark?",
+      "reveals": [
+        "E12"
+      ],
+      "note": "The terrace doors locked behind the Count at 23:30."
+    },
+    {
+      "id": "L7",
+      "title": "Visit Ritter Locksmiths",
+      "urgency": 2,
+      "unlocked_by": "E13",
+      "text": "Ingrid's apprentice is the locksmith's son. Has the shop cut any keys for her?",
+      "note": "The locksmith's order book is on the records computer. Search for 'Ritter Locksmiths'."
+    }
   ],
   "timeline": [
-    {"id": "T6", "time": "23:58", "text": "Ingrid: 'I was dancing the midnight waltz'", "source": "Ingrid's statement"},
-    {"id": "T10", "time": "00:02", "text": "The lights come back on. The cabinet is open", "source": "Night porter"},
-    {"id": "T1", "time": "21:00", "text": "The masquerade begins", "source": "Invitation"},
-    {"id": "T8", "time": "23:58", "text": "The east-wing lights go out", "source": "Breaker box"},
-    {"id": "T3", "time": "23:30", "text": "Count Varga steps out onto the terrace", "source": "Count's statement"},
-    {"id": "T2", "time": "21:10", "text": "Ingrid leaves a plain black mask in the cloakroom", "source": "Cloakroom ticket", "unlocked_by": "E8"},
-    {"id": "T12", "time": "00:10", "text": "The midnight waltz begins", "source": "Band set list", "unlocked_by": "E10"},
-    {"id": "T7", "time": "23:45", "text": "The band goes on its break", "source": "Band set list", "unlocked_by": "E10"},
-    {"id": "T4", "time": "23:45", "text": "Ingrid collects her black mask", "source": "Cloakroom ticket", "unlocked_by": "E8"},
-    {"id": "T9", "time": "23:59", "text": "Beatrix leaves the basement plant room", "source": "Plant room door log", "unlocked_by": "E11"},
-    {"id": "T5", "time": "23:50", "text": "Tobias puts on the silver fox mask", "source": "Tobias's confession", "unlocked_by": "E9"},
-    {"id": "T11", "time": "00:05", "text": "Ingrid's handbag goes into the cloakroom", "source": "Cloakroom ticket", "unlocked_by": "E8"},
-    {"id": "T13", "time": "00:15", "text": "Ingrid takes back her fox mask", "source": "Tobias's confession", "unlocked_by": "E9"}
+    {
+      "id": "T6",
+      "time": "23:58",
+      "text": "Ingrid: 'I was dancing the midnight waltz'",
+      "source": "Ingrid's statement"
+    },
+    {
+      "id": "T10",
+      "time": "00:02",
+      "text": "The lights come back on. The cabinet is open",
+      "source": "Night porter"
+    },
+    {
+      "id": "T1",
+      "time": "21:00",
+      "text": "The masquerade begins",
+      "source": "Invitation"
+    },
+    {
+      "id": "T8",
+      "time": "23:58",
+      "text": "The east-wing lights go out",
+      "source": "Breaker box"
+    },
+    {
+      "id": "T3",
+      "time": "23:30",
+      "text": "Count Varga steps out onto the terrace",
+      "source": "Count's statement"
+    },
+    {
+      "id": "T2",
+      "time": "21:10",
+      "text": "Ingrid leaves a plain black mask in the cloakroom",
+      "source": "Cloakroom ticket",
+      "unlocked_by": "E8"
+    },
+    {
+      "id": "T12",
+      "time": "00:10",
+      "text": "The midnight waltz begins",
+      "source": "Band set list",
+      "unlocked_by": "E10"
+    },
+    {
+      "id": "T7",
+      "time": "23:45",
+      "text": "The band goes on its break",
+      "source": "Band set list",
+      "unlocked_by": "E10"
+    },
+    {
+      "id": "T4",
+      "time": "23:45",
+      "text": "Ingrid collects her black mask",
+      "source": "Cloakroom ticket",
+      "unlocked_by": "E8"
+    },
+    {
+      "id": "T9",
+      "time": "23:59",
+      "text": "Beatrix leaves the basement plant room",
+      "source": "Plant room door log",
+      "unlocked_by": "E11"
+    },
+    {
+      "id": "T5",
+      "time": "23:50",
+      "text": "Tobias puts on the silver fox mask",
+      "source": "Tobias's confession",
+      "unlocked_by": "E9"
+    },
+    {
+      "id": "T11",
+      "time": "00:05",
+      "text": "Ingrid's handbag goes into the cloakroom",
+      "source": "Cloakroom ticket",
+      "unlocked_by": "E8"
+    },
+    {
+      "id": "T13",
+      "time": "00:15",
+      "text": "Ingrid takes back her fox mask",
+      "source": "Tobias's confession",
+      "unlocked_by": "E9"
+    }
   ],
   "contradictions": [
-    {"events": ["T6", "T12"], "reveals": "E9", "note": "The midnight waltz began at 00:10, not at 23:58. Faced with the set list, Ingrid's nephew Tobias admits he was wearing her fox mask."},
-    {"events": ["T5", "T6"], "note": "At 23:58 the silver fox mask was on Tobias's face, not on Ingrid's."}
+    {
+      "events": [
+        "T6",
+        "T12"
+      ],
+      "reveals": "E9",
+      "note": "The midnight waltz began at 00:10, not at 23:58. Faced with the set list, Ingrid's nephew Tobias admits he was wearing her fox mask."
+    },
+    {
+      "events": [
+        "T5",
+        "T6"
+      ],
+      "note": "At 23:58 the silver fox mask was on Tobias's face, not on Ingrid's."
+    }
   ],
   "witnesses": [
     {
@@ -340,68 +577,279 @@
     }
   ],
   "people": [
-    {"name": "Count Leopold Varga", "x": 120, "y": 110, "suspect": "S1"},
-    {"name": "Marco Bellini", "x": 330, "y": 110, "suspect": "S5"},
-    {"name": "Delphine Moreau", "x": 540, "y": 110, "suspect": "S2"},
-    {"name": "Ruth Abara", "x": 750, "y": 110},
-    {"name": "Joe Dunn", "x": 120, "y": 330},
-    {"name": "Silas Wren", "x": 330, "y": 330, "suspect": "S3"},
-    {"name": "Albrecht Stein", "x": 540, "y": 330},
-    {"name": "Beatrix Lowe", "x": 750, "y": 330, "suspect": "S6"},
-    {"name": "Tobias Holm", "x": 120, "y": 560},
-    {"name": "Ingrid Holm", "x": 330, "y": 560, "suspect": "S4"},
-    {"name": "Anton Ritter", "x": 540, "y": 560},
-    {"name": "Ritter Locksmiths", "x": 750, "y": 560}
+    {
+      "name": "Count Leopold Varga",
+      "x": 120,
+      "y": 110,
+      "suspect": "S1"
+    },
+    {
+      "name": "Marco Bellini",
+      "x": 330,
+      "y": 110,
+      "suspect": "S5"
+    },
+    {
+      "name": "Delphine Moreau",
+      "x": 540,
+      "y": 110,
+      "suspect": "S2"
+    },
+    {
+      "name": "Ruth Abara",
+      "x": 750,
+      "y": 110
+    },
+    {
+      "name": "Joe Dunn",
+      "x": 120,
+      "y": 330
+    },
+    {
+      "name": "Silas Wren",
+      "x": 330,
+      "y": 330,
+      "suspect": "S3"
+    },
+    {
+      "name": "Albrecht Stein",
+      "x": 540,
+      "y": 330
+    },
+    {
+      "name": "Beatrix Lowe",
+      "x": 750,
+      "y": 330,
+      "suspect": "S6"
+    },
+    {
+      "name": "Tobias Holm",
+      "x": 120,
+      "y": 560
+    },
+    {
+      "name": "Ingrid Holm",
+      "x": 330,
+      "y": 560,
+      "suspect": "S4"
+    },
+    {
+      "name": "Anton Ritter",
+      "x": 540,
+      "y": 560
+    },
+    {
+      "name": "Ritter Locksmiths",
+      "x": 750,
+      "y": 560
+    }
   ],
   "relationships": [
-    {"from": "Ingrid Holm", "to": "Tobias Holm", "label": "aunt"},
-    {"from": "Ingrid Holm", "to": "Anton Ritter", "label": "apprentice"},
-    {"from": "Anton Ritter", "to": "Ritter Locksmiths", "label": "owner's son"},
-    {"from": "Ingrid Holm", "to": "Albrecht Stein", "label": "valued the mask"},
-    {"from": "Delphine Moreau", "to": "Albrecht Stein", "label": "works for"},
-    {"from": "Silas Wren", "to": "Albrecht Stein", "label": "owes money"},
-    {"from": "Silas Wren", "to": "Joe Dunn", "label": "band"},
-    {"from": "Count Leopold Varga", "to": "Albrecht Stein", "label": "offers refused"},
-    {"from": "Marco Bellini", "to": "Delphine Moreau", "label": "warned by"},
-    {"from": "Ruth Abara", "to": "Delphine Moreau", "label": "colleagues"},
-    {"from": "Beatrix Lowe", "to": "Albrecht Stein", "label": "passed over"},
-    {"from": "Marco Bellini", "to": "Count Leopold Varga", "label": "let him in"}
+    {
+      "from": "Ingrid Holm",
+      "to": "Tobias Holm",
+      "label": "aunt"
+    },
+    {
+      "from": "Ingrid Holm",
+      "to": "Anton Ritter",
+      "label": "apprentice"
+    },
+    {
+      "from": "Anton Ritter",
+      "to": "Ritter Locksmiths",
+      "label": "owner's son"
+    },
+    {
+      "from": "Ingrid Holm",
+      "to": "Albrecht Stein",
+      "label": "valued the mask"
+    },
+    {
+      "from": "Delphine Moreau",
+      "to": "Albrecht Stein",
+      "label": "works for"
+    },
+    {
+      "from": "Silas Wren",
+      "to": "Albrecht Stein",
+      "label": "owes money"
+    },
+    {
+      "from": "Silas Wren",
+      "to": "Joe Dunn",
+      "label": "band"
+    },
+    {
+      "from": "Count Leopold Varga",
+      "to": "Albrecht Stein",
+      "label": "offers refused"
+    },
+    {
+      "from": "Marco Bellini",
+      "to": "Delphine Moreau",
+      "label": "warned by"
+    },
+    {
+      "from": "Ruth Abara",
+      "to": "Delphine Moreau",
+      "label": "colleagues"
+    },
+    {
+      "from": "Beatrix Lowe",
+      "to": "Albrecht Stein",
+      "label": "passed over"
+    },
+    {
+      "from": "Marco Bellini",
+      "to": "Count Leopold Varga",
+      "label": "let him in"
+    }
   ],
   "rooms": [
-    {"name": "Band Room", "x": 130, "y": 100},
-    {"name": "Terrace", "x": 450, "y": 100},
-    {"name": "Grand Staircase", "x": 130, "y": 260},
-    {"name": "Ballroom", "x": 450, "y": 260},
-    {"name": "Mirror Room", "x": 740, "y": 260},
-    {"name": "Lobby", "x": 130, "y": 430},
-    {"name": "Kitchen", "x": 450, "y": 430},
-    {"name": "Service Corridor", "x": 740, "y": 430},
-    {"name": "Cloakroom", "x": 130, "y": 600},
-    {"name": "Plant Room", "x": 740, "y": 600}
+    {
+      "name": "Band Room",
+      "x": 130,
+      "y": 100
+    },
+    {
+      "name": "Terrace",
+      "x": 450,
+      "y": 100
+    },
+    {
+      "name": "Grand Staircase",
+      "x": 130,
+      "y": 260
+    },
+    {
+      "name": "Ballroom",
+      "x": 450,
+      "y": 260
+    },
+    {
+      "name": "Mirror Room",
+      "x": 740,
+      "y": 260
+    },
+    {
+      "name": "Lobby",
+      "x": 130,
+      "y": 430
+    },
+    {
+      "name": "Kitchen",
+      "x": 450,
+      "y": 430
+    },
+    {
+      "name": "Service Corridor",
+      "x": 740,
+      "y": 430
+    },
+    {
+      "name": "Cloakroom",
+      "x": 130,
+      "y": 600
+    },
+    {
+      "name": "Plant Room",
+      "x": 740,
+      "y": 600
+    }
   ],
   "corridors": [
-    {"from": "Band Room", "to": "Grand Staircase", "minutes": 2},
-    {"from": "Grand Staircase", "to": "Lobby", "minutes": 2},
-    {"from": "Lobby", "to": "Ballroom", "minutes": 1},
-    {"from": "Ballroom", "to": "Mirror Room", "minutes": 1},
-    {"from": "Ballroom", "to": "Terrace", "minutes": 1},
-    {"from": "Ballroom", "to": "Kitchen", "minutes": 2},
-    {"from": "Lobby", "to": "Cloakroom", "minutes": 1},
-    {"from": "Cloakroom", "to": "Service Corridor", "minutes": 1},
-    {"from": "Service Corridor", "to": "Mirror Room", "minutes": 1},
-    {"from": "Kitchen", "to": "Service Corridor", "minutes": 2},
-    {"from": "Plant Room", "to": "Service Corridor", "minutes": 5}
+    {
+      "from": "Band Room",
+      "to": "Grand Staircase",
+      "minutes": 2
+    },
+    {
+      "from": "Grand Staircase",
+      "to": "Lobby",
+      "minutes": 2
+    },
+    {
+      "from": "Lobby",
+      "to": "Ballroom",
+      "minutes": 1
+    },
+    {
+      "from": "Ballroom",
+      "to": "Mirror Room",
+      "minutes": 1
+    },
+    {
+      "from": "Ballroom",
+      "to": "Terrace",
+      "minutes": 1
+    },
+    {
+      "from": "Ballroom",
+      "to": "Kitchen",
+      "minutes": 2
+    },
+    {
+      "from": "Lobby",
+      "to": "Cloakroom",
+      "minutes": 1
+    },
+    {
+      "from": "Cloakroom",
+      "to": "Service Corridor",
+      "minutes": 1
+    },
+    {
+      "from": "Service Corridor",
+      "to": "Mirror Room",
+      "minutes": 1
+    },
+    {
+      "from": "Kitchen",
+      "to": "Service Corridor",
+      "minutes": 2
+    },
+    {
+      "from": "Plant Room",
+      "to": "Service Corridor",
+      "minutes": 5
+    }
   ],
   "key_connections": [
-    {"board": "people", "from": "Ingrid Holm", "to": "Ritter Locksmiths", "reveals": "E13", "note": "Ingrid's apprentice, Anton Ritter, is the son of the owner of Ritter Locksmiths. Search the records for 'Ritter Locksmiths'."},
-    {"board": "map", "from": "Cloakroom", "to": "Mirror Room", "reveals": "E14", "note": "Through the staff door and the service corridor, the cloakroom is only 2 minutes from the Mirror Room, right past the east-wing breaker."},
-    {"board": "map", "from": "Band Room", "to": "Mirror Room", "note": "From the band room, the Mirror Room is 6 minutes away by the stairs and the lobby. Nobody could go there and back during a 4-minute blackout."}
+    {
+      "board": "people",
+      "from": "Ingrid Holm",
+      "to": "Ritter Locksmiths",
+      "reveals": "E13",
+      "note": "Ingrid's apprentice, Anton Ritter, is the son of the owner of Ritter Locksmiths. Search the records for 'Ritter Locksmiths'."
+    },
+    {
+      "board": "map",
+      "from": "Cloakroom",
+      "to": "Mirror Room",
+      "reveals": "E14",
+      "note": "Through the staff door and the service corridor, the cloakroom is only 2 minutes from the Mirror Room, right past the east-wing breaker."
+    },
+    {
+      "board": "map",
+      "from": "Band Room",
+      "to": "Mirror Room",
+      "note": "From the band room, the Mirror Room is 6 minutes away by the stairs and the lobby. Nobody could go there and back during a 4-minute blackout."
+    }
   ],
   "solution": {
     "culprit": "S4",
-    "motive": ["E5"],
-    "means": ["E6", "E7"],
-    "opportunity": ["E8", "E9"],
+    "motive": [
+      "E5"
+    ],
+    "means": [
+      "E6",
+      "E7"
+    ],
+    "opportunity": [
+      "E8",
+      "E9"
+    ],
     "summary": "Ingrid Holm stole the Emerald Mask after valuing its stones at ten times what she told the hotel.",
     "steps": [
       "4 December - With the cabinet's key in her workshop for the valuation, Ingrid has a copy cut at Ritter Locksmiths, the shop of her apprentice's father (key copy receipt).",

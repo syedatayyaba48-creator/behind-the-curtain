@@ -96,125 +96,360 @@
       "id": "E3",
       "name": "Understudy's note",
       "kind": "Document",
-      "description": "A crumpled note in Marguerite's handwriting, found in the corridor bin: 'Tonight she will be sorry.' Marguerite admits she put salt in Valentina's tea."
+      "description": "A crumpled note in Marguerite's handwriting, found in the corridor bin: 'Tonight she will be sorry.' Marguerite admits she put salt in Valentina's tea.",
+      "photo": "evidence/understudy_note.png"
     },
     {
       "id": "E4",
       "name": "Bookmaker's letter",
       "kind": "Document",
-      "description": "Gus Mallory, bookmaker, to Theo Black: 'You owe me 3,000. Pay by the end of the month.'"
+      "description": "Gus Mallory, bookmaker, to Theo Black: 'You owe me 3,000. Pay by the end of the month.'",
+      "photo": "evidence/bookmaker_letter.png"
     },
     {
       "id": "E5",
       "name": "Pawnbroker's ledger",
       "kind": "Record",
-      "description": "Dock Street Pawnbrokers: F. Arden owes 40,000, final payment due on Monday. A note in the margin: 'Mr. Arden asked what a four-carat sapphire brooch would fetch.'"
+      "description": "Dock Street Pawnbrokers: F. Arden owes 40,000, final payment due on Monday. A note in the margin: 'Mr. Arden asked what a four-carat sapphire brooch would fetch.'",
+      "photo": "evidence/pawn_ledger.png"
     },
     {
       "id": "E6",
       "name": "Safe log",
       "kind": "Record",
-      "description": "The safe's memory: opened at 20:58 with Valentina's own code, and at 21:52 with the stage manager's override code."
+      "description": "The safe's memory: opened at 20:58 with Valentina's own code, and at 21:52 with the stage manager's override code.",
+      "photo": "evidence/safe_log.png"
     },
     {
       "id": "E7",
       "name": "Dresser's account",
       "kind": "Statement",
-      "description": "Hattie Moss: 'Only Miss Ross and the stage manager could open that safe. He holds the override code, in case a singer forgets theirs.'"
+      "description": "Hattie Moss: 'Only Miss Ross and the stage manager could open that safe. He holds the override code, in case a singer forgets theirs.'",
+      "photo": "evidence/dresser_account.png"
     },
     {
       "id": "E8",
       "name": "Cue log",
       "kind": "Record",
-      "description": "Prompt desk cue log: cues 44 to 47 (21:48 to 21:56) were called by the assistant stage manager, Pip Hollis, not by Felix."
+      "description": "Prompt desk cue log: cues 44 to 47 (21:48 to 21:56) were called by the assistant stage manager, Pip Hollis, not by Felix.",
+      "photo": "evidence/cue_log.png"
     },
     {
       "id": "E9",
       "name": "Pip's account",
       "kind": "Statement",
-      "description": "Pip Hollis: 'Felix gave me the headset at 21:48 and went down the trap-room stairs. He came back at 21:57, out of breath.'"
+      "description": "Pip Hollis: 'Felix gave me the headset at 21:48 and went down the trap-room stairs. He came back at 21:57, out of breath.'",
+      "photo": "evidence/pip_account.png"
     },
     {
       "id": "E10",
       "name": "Insurance policy",
       "kind": "Document",
-      "description": "The Star of Ravenna is insured for 600,000. The money would go to Lady Amelia Strand, not to the theatre."
+      "description": "The Star of Ravenna is insured for 600,000. The money would go to Lady Amelia Strand, not to the theatre.",
+      "photo": "evidence/insurance_policy.png"
     },
     {
       "id": "E11",
       "name": "Prop sign-out sheet",
       "kind": "Document",
-      "description": "Marguerite Dale signed out the standby lantern at stage right at 21:35 and gave it back at 22:30."
+      "description": "Marguerite Dale signed out the standby lantern at stage right at 21:35 and gave it back at 22:30.",
+      "photo": "evidence/prop_sheet.png"
     },
     {
       "id": "E12",
       "name": "Sewing log",
       "kind": "Document",
-      "description": "Wardrobe room: chorus cloak mended by O. Lune and H. Moss, from 21:40 to 22:20."
+      "description": "Wardrobe room: chorus cloak mended by O. Lune and H. Moss, from 21:40 to 22:20.",
+      "photo": "evidence/sewing_log.png"
     },
     {
       "id": "E13",
       "name": "The brother-in-law",
       "kind": "Record",
-      "description": "Felix's brother-in-law, Rufus Pike, owns Dock Street Pawnbrokers."
+      "description": "Felix's brother-in-law, Rufus Pike, owns Dock Street Pawnbrokers.",
+      "photo": "evidence/pawnshop_family.png"
     },
     {
       "id": "E14",
       "name": "Trap-room shortcut",
       "kind": "Map",
-      "description": "Through the trap room under the stage, the prompt desk is only 2 minutes from Valentina's dressing room."
+      "description": "Through the trap room under the stage, the prompt desk is only 2 minutes from Valentina's dressing room.",
+      "photo": "evidence/traproom_map.png"
     },
     {
       "id": "E15",
       "name": "Crew's account",
       "kind": "Statement",
-      "description": "The stagehands at the foot of the fly-gallery ladder: 'Theo went up at 21:30 and didn't come down until after the final curtain.'"
+      "description": "The stagehands at the foot of the fly-gallery ladder: 'Theo went up at 21:30 and didn't come down until after the final curtain.'",
+      "photo": "evidence/crew_account.png"
     }
   ],
   "records": [
-    {"number": 2001, "subject": "Felix Arden", "kind": "Staff file", "text": "Stage manager. Holds the backstage keys and the override code for the dressing-room safes."},
-    {"number": 2002, "subject": "Pip Hollis", "kind": "Staff file", "text": "Assistant stage manager. Calls the cues whenever the stage manager is away from the prompt desk."},
-    {"number": 2003, "subject": "Marguerite Dale", "kind": "Staff file", "text": "Understudy for the Lantern Queen. Dressing room 2, next door to Valentina's."},
-    {"number": 2004, "subject": "Theo Black", "kind": "Staff file", "text": "Flyman. Works on the fly gallery, which has one way up: the ladder at stage right."},
-    {"number": 2005, "subject": "Odette Lune", "kind": "Staff file", "text": "Costume designer. Works in the wardrobe room on the top floor."},
-    {"number": 2006, "subject": "Dock Street Pawnbrokers", "kind": "Ledger", "text": "Extract from the pawnbroker's ledger of loans.", "reveals": "E5"},
-    {"number": 2007, "subject": "Gus Mallory", "kind": "Bookmaker's file", "text": "Licensed bookmaker. Several of the theatre's crew are on his books.", "reveals": "E4"},
-    {"number": 2008, "subject": "Prompt Desk", "kind": "Cue log", "text": "Cue log for Act Three, signed by whoever called each cue.", "reveals": "E8"},
-    {"number": 2009, "subject": "Lady Amelia Strand", "kind": "Insurance", "text": "Patron of the theatre and owner of the Star of Ravenna. Her insurance policy is on file.", "reveals": "E10"},
-    {"number": 2010, "subject": "Barnaby Crane", "kind": "Owner's file", "text": "Bought the Gilded Lyre in 2019. The restoration loan is due in two years."},
-    {"number": 2011, "subject": "Valentina Ross", "kind": "Artist's file", "text": "Lead soprano. Dressing room 1, which has its own code safe."},
-    {"number": 2012, "subject": "Wardrobe Room", "kind": "Sewing log", "text": "Mending work logged by the wardrobe staff tonight.", "reveals": "E12"},
-    {"number": 2013, "subject": "Rufus Pike", "kind": "Business file", "text": "Owner of Dock Street Pawnbrokers since 2015."},
-    {"number": 2014, "subject": "Hattie Moss", "kind": "Staff file", "text": "Dresser to Miss Ross. Helps in the wardrobe room during Act Three."},
-    {"number": 2015, "subject": "Dressing Room Safe", "kind": "Maintenance", "text": "Code safes fitted in 2022. Tonight's memory printout is attached.", "reveals": "E6"}
+    {
+      "number": 2001,
+      "subject": "Felix Arden",
+      "kind": "Staff file",
+      "text": "Stage manager. Holds the backstage keys and the override code for the dressing-room safes."
+    },
+    {
+      "number": 2002,
+      "subject": "Pip Hollis",
+      "kind": "Staff file",
+      "text": "Assistant stage manager. Calls the cues whenever the stage manager is away from the prompt desk."
+    },
+    {
+      "number": 2003,
+      "subject": "Marguerite Dale",
+      "kind": "Staff file",
+      "text": "Understudy for the Lantern Queen. Dressing room 2, next door to Valentina's."
+    },
+    {
+      "number": 2004,
+      "subject": "Theo Black",
+      "kind": "Staff file",
+      "text": "Flyman. Works on the fly gallery, which has one way up: the ladder at stage right."
+    },
+    {
+      "number": 2005,
+      "subject": "Odette Lune",
+      "kind": "Staff file",
+      "text": "Costume designer. Works in the wardrobe room on the top floor."
+    },
+    {
+      "number": 2006,
+      "subject": "Dock Street Pawnbrokers",
+      "kind": "Ledger",
+      "text": "Extract from the pawnbroker's ledger of loans.",
+      "reveals": "E5"
+    },
+    {
+      "number": 2007,
+      "subject": "Gus Mallory",
+      "kind": "Bookmaker's file",
+      "text": "Licensed bookmaker. Several of the theatre's crew are on his books.",
+      "reveals": "E4"
+    },
+    {
+      "number": 2008,
+      "subject": "Prompt Desk",
+      "kind": "Cue log",
+      "text": "Cue log for Act Three, signed by whoever called each cue.",
+      "reveals": "E8"
+    },
+    {
+      "number": 2009,
+      "subject": "Lady Amelia Strand",
+      "kind": "Insurance",
+      "text": "Patron of the theatre and owner of the Star of Ravenna. Her insurance policy is on file.",
+      "reveals": "E10"
+    },
+    {
+      "number": 2010,
+      "subject": "Barnaby Crane",
+      "kind": "Owner's file",
+      "text": "Bought the Gilded Lyre in 2019. The restoration loan is due in two years."
+    },
+    {
+      "number": 2011,
+      "subject": "Valentina Ross",
+      "kind": "Artist's file",
+      "text": "Lead soprano. Dressing room 1, which has its own code safe."
+    },
+    {
+      "number": 2012,
+      "subject": "Wardrobe Room",
+      "kind": "Sewing log",
+      "text": "Mending work logged by the wardrobe staff tonight.",
+      "reveals": "E12"
+    },
+    {
+      "number": 2013,
+      "subject": "Rufus Pike",
+      "kind": "Business file",
+      "text": "Owner of Dock Street Pawnbrokers since 2015."
+    },
+    {
+      "number": 2014,
+      "subject": "Hattie Moss",
+      "kind": "Staff file",
+      "text": "Dresser to Miss Ross. Helps in the wardrobe room during Act Three."
+    },
+    {
+      "number": 2015,
+      "subject": "Dressing Room Safe",
+      "kind": "Maintenance",
+      "text": "Code safes fitted in 2022. Tonight's memory printout is attached.",
+      "reveals": "E6"
+    }
   ],
   "leads": [
-    {"id": "L1", "title": "Read the safe's memory", "urgency": 5, "text": "The safe remembers every time it opens. When was it opened tonight?", "reveals": ["E6"], "note": "The safe opened at 21:52 with the override code, while Valentina was on stage."},
-    {"id": "L2", "title": "Check the prompt desk", "urgency": 4, "text": "Who called the cues during Act Three?", "note": "The cue log is on the records computer. Search for 'Prompt Desk'."},
-    {"id": "L3", "title": "Search the dressing-room corridor", "urgency": 0, "text": "Anything dropped or hidden near the dressing rooms?", "reveals": ["E3"], "note": "A crumpled note in Marguerite's handwriting was in the corridor bin."},
-    {"id": "L4", "title": "Check the prop table", "urgency": 2, "text": "Who signed props in and out during Act Three?", "reveals": ["E11"], "note": "Marguerite held the standby lantern at stage right from 21:35 to 22:30."},
-    {"id": "L5", "title": "Ask the crew about the fly gallery", "urgency": 1, "unlocked_by": "E4", "text": "Theo owes money. Could he have climbed down from the fly gallery?", "reveals": ["E15"], "note": "The crew watched the only ladder all act. Theo never came down."},
-    {"id": "L6", "title": "Ask who holds the override code", "urgency": 3, "unlocked_by": "E6", "text": "The safe was opened with the override code. Who knows it?", "note": "Valentina's dresser, Hattie Moss, knows how the safes work. Question her."},
-    {"id": "L7", "title": "Look into Dock Street", "urgency": 2, "unlocked_by": "E13", "text": "Felix's brother-in-law runs a pawnshop. What does the shop know?", "note": "The shop's ledger is on the records computer. Search for 'Dock Street Pawnbrokers'."}
+    {
+      "id": "L1",
+      "title": "Read the safe's memory",
+      "urgency": 5,
+      "text": "The safe remembers every time it opens. When was it opened tonight?",
+      "reveals": [
+        "E6"
+      ],
+      "note": "The safe opened at 21:52 with the override code, while Valentina was on stage."
+    },
+    {
+      "id": "L2",
+      "title": "Check the prompt desk",
+      "urgency": 4,
+      "text": "Who called the cues during Act Three?",
+      "note": "The cue log is on the records computer. Search for 'Prompt Desk'."
+    },
+    {
+      "id": "L3",
+      "title": "Search the dressing-room corridor",
+      "urgency": 0,
+      "text": "Anything dropped or hidden near the dressing rooms?",
+      "reveals": [
+        "E3"
+      ],
+      "note": "A crumpled note in Marguerite's handwriting was in the corridor bin."
+    },
+    {
+      "id": "L4",
+      "title": "Check the prop table",
+      "urgency": 2,
+      "text": "Who signed props in and out during Act Three?",
+      "reveals": [
+        "E11"
+      ],
+      "note": "Marguerite held the standby lantern at stage right from 21:35 to 22:30."
+    },
+    {
+      "id": "L5",
+      "title": "Ask the crew about the fly gallery",
+      "urgency": 1,
+      "unlocked_by": "E4",
+      "text": "Theo owes money. Could he have climbed down from the fly gallery?",
+      "reveals": [
+        "E15"
+      ],
+      "note": "The crew watched the only ladder all act. Theo never came down."
+    },
+    {
+      "id": "L6",
+      "title": "Ask who holds the override code",
+      "urgency": 3,
+      "unlocked_by": "E6",
+      "text": "The safe was opened with the override code. Who knows it?",
+      "note": "Valentina's dresser, Hattie Moss, knows how the safes work. Question her."
+    },
+    {
+      "id": "L7",
+      "title": "Look into Dock Street",
+      "urgency": 2,
+      "unlocked_by": "E13",
+      "text": "Felix's brother-in-law runs a pawnshop. What does the shop know?",
+      "note": "The shop's ledger is on the records computer. Search for 'Dock Street Pawnbrokers'."
+    }
   ],
   "timeline": [
-    {"id": "T6", "time": "21:50", "text": "Felix: 'I called the storm cues myself'", "source": "Felix's statement"},
-    {"id": "T9", "time": "22:30", "text": "Final curtain", "source": "Programme"},
-    {"id": "T1", "time": "19:30", "text": "Curtain up on Act One", "source": "Programme"},
-    {"id": "T8", "time": "21:55", "text": "Theo flies in the storm cloth", "source": "Fly cue sheet"},
-    {"id": "T4", "time": "21:30", "text": "Curtain up on Act Three", "source": "Programme"},
-    {"id": "T10", "time": "22:40", "text": "Valentina finds the safe empty", "source": "Valentina's statement"},
-    {"id": "T2", "time": "20:40", "text": "Act One ends. The brooch goes into the safe", "source": "Valentina's statement"},
-    {"id": "T3", "time": "20:58", "text": "The safe opens with Valentina's own code", "source": "Safe log", "unlocked_by": "E6"},
-    {"id": "T7", "time": "21:52", "text": "The safe opens with the override code", "source": "Safe log", "unlocked_by": "E6"},
-    {"id": "T5", "time": "21:50", "text": "Pip calls the storm cue, cue 45", "source": "Cue log", "unlocked_by": "E8"},
-    {"id": "T12", "time": "21:35", "text": "Marguerite signs out the standby lantern", "source": "Prop sign-out sheet", "unlocked_by": "E11"},
-    {"id": "T11", "time": "21:40", "text": "Odette starts mending the chorus cloak", "source": "Sewing log", "unlocked_by": "E12"},
-    {"id": "T13", "time": "21:57", "text": "Felix takes the headset back from Pip", "source": "Pip's account", "unlocked_by": "E9"}
+    {
+      "id": "T6",
+      "time": "21:50",
+      "text": "Felix: 'I called the storm cues myself'",
+      "source": "Felix's statement"
+    },
+    {
+      "id": "T9",
+      "time": "22:30",
+      "text": "Final curtain",
+      "source": "Programme"
+    },
+    {
+      "id": "T1",
+      "time": "19:30",
+      "text": "Curtain up on Act One",
+      "source": "Programme"
+    },
+    {
+      "id": "T8",
+      "time": "21:55",
+      "text": "Theo flies in the storm cloth",
+      "source": "Fly cue sheet"
+    },
+    {
+      "id": "T4",
+      "time": "21:30",
+      "text": "Curtain up on Act Three",
+      "source": "Programme"
+    },
+    {
+      "id": "T10",
+      "time": "22:40",
+      "text": "Valentina finds the safe empty",
+      "source": "Valentina's statement"
+    },
+    {
+      "id": "T2",
+      "time": "20:40",
+      "text": "Act One ends. The brooch goes into the safe",
+      "source": "Valentina's statement"
+    },
+    {
+      "id": "T3",
+      "time": "20:58",
+      "text": "The safe opens with Valentina's own code",
+      "source": "Safe log",
+      "unlocked_by": "E6"
+    },
+    {
+      "id": "T7",
+      "time": "21:52",
+      "text": "The safe opens with the override code",
+      "source": "Safe log",
+      "unlocked_by": "E6"
+    },
+    {
+      "id": "T5",
+      "time": "21:50",
+      "text": "Pip calls the storm cue, cue 45",
+      "source": "Cue log",
+      "unlocked_by": "E8"
+    },
+    {
+      "id": "T12",
+      "time": "21:35",
+      "text": "Marguerite signs out the standby lantern",
+      "source": "Prop sign-out sheet",
+      "unlocked_by": "E11"
+    },
+    {
+      "id": "T11",
+      "time": "21:40",
+      "text": "Odette starts mending the chorus cloak",
+      "source": "Sewing log",
+      "unlocked_by": "E12"
+    },
+    {
+      "id": "T13",
+      "time": "21:57",
+      "text": "Felix takes the headset back from Pip",
+      "source": "Pip's account",
+      "unlocked_by": "E9"
+    }
   ],
   "contradictions": [
-    {"events": ["T5", "T6"], "reveals": "E9", "note": "The cue log says Pip called the storm cue at 21:50, not Felix. Felix was away from the prompt desk."},
-    {"events": ["T6", "T13"], "note": "If Felix called the storm cues himself, why did he take the headset back from Pip at 21:57?"}
+    {
+      "events": [
+        "T5",
+        "T6"
+      ],
+      "reveals": "E9",
+      "note": "The cue log says Pip called the storm cue at 21:50, not Felix. Felix was away from the prompt desk."
+    },
+    {
+      "events": [
+        "T6",
+        "T13"
+      ],
+      "note": "If Felix called the storm cues himself, why did he take the headset back from Pip at 21:57?"
+    }
   ],
   "witnesses": [
     {
@@ -326,70 +561,288 @@
     }
   ],
   "people": [
-    {"name": "Marguerite Dale", "x": 100, "y": 100, "suspect": "S1"},
-    {"name": "Valentina Ross", "x": 300, "y": 100},
-    {"name": "Lady Amelia Strand", "x": 520, "y": 100},
-    {"name": "Barnaby Crane", "x": 760, "y": 100, "suspect": "S4"},
-    {"name": "Hattie Moss", "x": 100, "y": 330},
-    {"name": "Odette Lune", "x": 300, "y": 330, "suspect": "S3"},
-    {"name": "Felix Arden", "x": 520, "y": 330, "suspect": "S2"},
-    {"name": "Pip Hollis", "x": 760, "y": 330},
-    {"name": "Gus Mallory", "x": 110, "y": 570},
-    {"name": "Theo Black", "x": 330, "y": 570, "suspect": "S5"},
-    {"name": "Rufus Pike", "x": 600, "y": 570},
-    {"name": "Dock Street Pawnbrokers", "x": 790, "y": 570}
+    {
+      "name": "Marguerite Dale",
+      "x": 100,
+      "y": 100,
+      "suspect": "S1"
+    },
+    {
+      "name": "Valentina Ross",
+      "x": 300,
+      "y": 100
+    },
+    {
+      "name": "Lady Amelia Strand",
+      "x": 520,
+      "y": 100
+    },
+    {
+      "name": "Barnaby Crane",
+      "x": 760,
+      "y": 100,
+      "suspect": "S4"
+    },
+    {
+      "name": "Hattie Moss",
+      "x": 100,
+      "y": 330
+    },
+    {
+      "name": "Odette Lune",
+      "x": 300,
+      "y": 330,
+      "suspect": "S3"
+    },
+    {
+      "name": "Felix Arden",
+      "x": 520,
+      "y": 330,
+      "suspect": "S2"
+    },
+    {
+      "name": "Pip Hollis",
+      "x": 760,
+      "y": 330
+    },
+    {
+      "name": "Gus Mallory",
+      "x": 110,
+      "y": 570
+    },
+    {
+      "name": "Theo Black",
+      "x": 330,
+      "y": 570,
+      "suspect": "S5"
+    },
+    {
+      "name": "Rufus Pike",
+      "x": 600,
+      "y": 570
+    },
+    {
+      "name": "Dock Street Pawnbrokers",
+      "x": 790,
+      "y": 570
+    }
   ],
   "relationships": [
-    {"from": "Valentina Ross", "to": "Lady Amelia Strand", "label": "brooch on loan"},
-    {"from": "Valentina Ross", "to": "Marguerite Dale", "label": "understudy"},
-    {"from": "Felix Arden", "to": "Pip Hollis", "label": "assistant"},
-    {"from": "Felix Arden", "to": "Rufus Pike", "label": "brother-in-law"},
-    {"from": "Rufus Pike", "to": "Dock Street Pawnbrokers", "label": "owner"},
-    {"from": "Theo Black", "to": "Gus Mallory", "label": "owes money"},
-    {"from": "Barnaby Crane", "to": "Lady Amelia Strand", "label": "shared a box"},
-    {"from": "Odette Lune", "to": "Valentina Ross", "label": "fitted the gown"},
-    {"from": "Odette Lune", "to": "Hattie Moss", "label": "works with"},
-    {"from": "Barnaby Crane", "to": "Felix Arden", "label": "employer"},
-    {"from": "Marguerite Dale", "to": "Hattie Moss", "label": "friends"},
-    {"from": "Theo Black", "to": "Felix Arden", "label": "crew"},
-    {"from": "Lady Amelia Strand", "to": "Odette Lune", "label": "argued"}
+    {
+      "from": "Valentina Ross",
+      "to": "Lady Amelia Strand",
+      "label": "brooch on loan"
+    },
+    {
+      "from": "Valentina Ross",
+      "to": "Marguerite Dale",
+      "label": "understudy"
+    },
+    {
+      "from": "Felix Arden",
+      "to": "Pip Hollis",
+      "label": "assistant"
+    },
+    {
+      "from": "Felix Arden",
+      "to": "Rufus Pike",
+      "label": "brother-in-law"
+    },
+    {
+      "from": "Rufus Pike",
+      "to": "Dock Street Pawnbrokers",
+      "label": "owner"
+    },
+    {
+      "from": "Theo Black",
+      "to": "Gus Mallory",
+      "label": "owes money"
+    },
+    {
+      "from": "Barnaby Crane",
+      "to": "Lady Amelia Strand",
+      "label": "shared a box"
+    },
+    {
+      "from": "Odette Lune",
+      "to": "Valentina Ross",
+      "label": "fitted the gown"
+    },
+    {
+      "from": "Odette Lune",
+      "to": "Hattie Moss",
+      "label": "works with"
+    },
+    {
+      "from": "Barnaby Crane",
+      "to": "Felix Arden",
+      "label": "employer"
+    },
+    {
+      "from": "Marguerite Dale",
+      "to": "Hattie Moss",
+      "label": "friends"
+    },
+    {
+      "from": "Theo Black",
+      "to": "Felix Arden",
+      "label": "crew"
+    },
+    {
+      "from": "Lady Amelia Strand",
+      "to": "Odette Lune",
+      "label": "argued"
+    }
   ],
   "rooms": [
-    {"name": "Fly Gallery", "x": 130, "y": 100},
-    {"name": "Owner's Box", "x": 480, "y": 100},
-    {"name": "Foyer", "x": 760, "y": 100},
-    {"name": "Stage Right Wings", "x": 130, "y": 250},
-    {"name": "Stage", "x": 380, "y": 250},
-    {"name": "Prompt Desk", "x": 630, "y": 250},
-    {"name": "Green Room", "x": 130, "y": 420},
-    {"name": "Trap Room", "x": 630, "y": 420},
-    {"name": "Wardrobe Room", "x": 130, "y": 600},
-    {"name": "Dressing Room 1", "x": 450, "y": 600},
-    {"name": "Stage Door", "x": 760, "y": 600}
+    {
+      "name": "Fly Gallery",
+      "x": 130,
+      "y": 100
+    },
+    {
+      "name": "Owner's Box",
+      "x": 480,
+      "y": 100
+    },
+    {
+      "name": "Foyer",
+      "x": 760,
+      "y": 100
+    },
+    {
+      "name": "Stage Right Wings",
+      "x": 130,
+      "y": 250
+    },
+    {
+      "name": "Stage",
+      "x": 380,
+      "y": 250
+    },
+    {
+      "name": "Prompt Desk",
+      "x": 630,
+      "y": 250
+    },
+    {
+      "name": "Green Room",
+      "x": 130,
+      "y": 420
+    },
+    {
+      "name": "Trap Room",
+      "x": 630,
+      "y": 420
+    },
+    {
+      "name": "Wardrobe Room",
+      "x": 130,
+      "y": 600
+    },
+    {
+      "name": "Dressing Room 1",
+      "x": 450,
+      "y": 600
+    },
+    {
+      "name": "Stage Door",
+      "x": 760,
+      "y": 600
+    }
   ],
   "corridors": [
-    {"from": "Stage Right Wings", "to": "Fly Gallery", "minutes": 4},
-    {"from": "Stage Right Wings", "to": "Stage", "minutes": 1},
-    {"from": "Stage", "to": "Prompt Desk", "minutes": 1},
-    {"from": "Prompt Desk", "to": "Trap Room", "minutes": 1},
-    {"from": "Trap Room", "to": "Dressing Room 1", "minutes": 1},
-    {"from": "Stage Right Wings", "to": "Green Room", "minutes": 2},
-    {"from": "Green Room", "to": "Dressing Room 1", "minutes": 2},
-    {"from": "Green Room", "to": "Wardrobe Room", "minutes": 5},
-    {"from": "Dressing Room 1", "to": "Stage Door", "minutes": 1},
-    {"from": "Foyer", "to": "Owner's Box", "minutes": 2},
-    {"from": "Foyer", "to": "Stage Door", "minutes": 6}
+    {
+      "from": "Stage Right Wings",
+      "to": "Fly Gallery",
+      "minutes": 4
+    },
+    {
+      "from": "Stage Right Wings",
+      "to": "Stage",
+      "minutes": 1
+    },
+    {
+      "from": "Stage",
+      "to": "Prompt Desk",
+      "minutes": 1
+    },
+    {
+      "from": "Prompt Desk",
+      "to": "Trap Room",
+      "minutes": 1
+    },
+    {
+      "from": "Trap Room",
+      "to": "Dressing Room 1",
+      "minutes": 1
+    },
+    {
+      "from": "Stage Right Wings",
+      "to": "Green Room",
+      "minutes": 2
+    },
+    {
+      "from": "Green Room",
+      "to": "Dressing Room 1",
+      "minutes": 2
+    },
+    {
+      "from": "Green Room",
+      "to": "Wardrobe Room",
+      "minutes": 5
+    },
+    {
+      "from": "Dressing Room 1",
+      "to": "Stage Door",
+      "minutes": 1
+    },
+    {
+      "from": "Foyer",
+      "to": "Owner's Box",
+      "minutes": 2
+    },
+    {
+      "from": "Foyer",
+      "to": "Stage Door",
+      "minutes": 6
+    }
   ],
   "key_connections": [
-    {"board": "people", "from": "Felix Arden", "to": "Dock Street Pawnbrokers", "reveals": "E13", "note": "Felix's brother-in-law, Rufus Pike, owns Dock Street Pawnbrokers. Search the records for 'Dock Street Pawnbrokers'."},
-    {"board": "map", "from": "Prompt Desk", "to": "Dressing Room 1", "reveals": "E14", "note": "Through the trap room, the prompt desk is only 2 minutes from Valentina's dressing room."},
-    {"board": "map", "from": "Fly Gallery", "to": "Dressing Room 1", "note": "From the fly gallery to Valentina's dressing room is 8 minutes. Theo could not get there and back between his cues."}
+    {
+      "board": "people",
+      "from": "Felix Arden",
+      "to": "Dock Street Pawnbrokers",
+      "reveals": "E13",
+      "note": "Felix's brother-in-law, Rufus Pike, owns Dock Street Pawnbrokers. Search the records for 'Dock Street Pawnbrokers'."
+    },
+    {
+      "board": "map",
+      "from": "Prompt Desk",
+      "to": "Dressing Room 1",
+      "reveals": "E14",
+      "note": "Through the trap room, the prompt desk is only 2 minutes from Valentina's dressing room."
+    },
+    {
+      "board": "map",
+      "from": "Fly Gallery",
+      "to": "Dressing Room 1",
+      "note": "From the fly gallery to Valentina's dressing room is 8 minutes. Theo could not get there and back between his cues."
+    }
   ],
   "solution": {
     "culprit": "S2",
-    "motive": ["E5"],
-    "means": ["E6", "E7"],
-    "opportunity": ["E8", "E9"],
+    "motive": [
+      "E5"
+    ],
+    "means": [
+      "E6",
+      "E7"
+    ],
+    "opportunity": [
+      "E8",
+      "E9"
+    ],
     "summary": "Felix Arden stole the Star of Ravenna to pay his debt to Dock Street Pawnbrokers.",
     "steps": [
       "Afternoon - Felix resets the dressing-room safes for opening night. As stage manager he keeps the override code (dresser's account).",
