@@ -1,13 +1,13 @@
 {
  "version": 1,
- "sound": false,
+ "sound": true,
  "cases": [
   {
    "id": "nightingale",
    "unlocked": true,
    "solved": true,
-   "best_points": 530,
-   "best_rank": "C"
+   "best_points": 805,
+   "best_rank": "A"
   },
   {
    "id": "encore",
@@ -24,23 +24,5 @@
    "best_rank": ""
   }
  ],
- "open_case": {
-  "id": "nightingale",
-  "journal": [
-   [
-    "talk",
-    "W1",
-    "",
-    "",
-    ""
-   ],
-   [
-    "accuse",
-    "S1",
-    "E1",
-    "E2",
-    ""
-   ]
-  ]
- }
+ "open_case": null
 }
