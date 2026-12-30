@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "sound": false,
+ "cases": [
+  {
+   "id": "nightingale",
+   "unlocked": true,
+   "solved": true,
+   "best_points": 530,
+   "best_rank": "C"
+  },
+  {
+   "id": "encore",
+   "unlocked": true,
+   "solved": false,
+   "best_points": -1,
+   "best_rank": ""
+  },
+  {
+   "id": "emerald",
+   "unlocked": false,
+   "solved": false,
+   "best_points": -1,
+   "best_rank": ""
+  }
+ ],
+ "open_case": {
+  "id": "nightingale",
+  "journal": [
+   [
+    "talk",
+    "W1",
+    "",
+    "",
+    ""
+   ],
+   [
+    "accuse",
+    "S1",
+    "E1",
+    "E2",
+    ""
+   ]
+  ]
+ }
+}
