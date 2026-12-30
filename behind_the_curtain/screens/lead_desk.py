@@ -61,8 +61,7 @@ class LeadDeskScreen(Screen):
         top = pygame.Rect(24, 16, 1232, 76)
         theme.draw_panel(surface, top)
         theme.draw_text(surface, "LEAD DESK", 28, theme.OLD_GOLD, (48, 26), bold=True)
-        theme.draw_text(surface, "Urgent leads wait in a max-heap, routine leads in a queue. "
-                        f"Only {DESK_SIZE} folders fit on the desk.", 17, theme.CREAM, (48, 62), "sans")
+        theme.draw_text(surface, f"Only {DESK_SIZE} folders fit on the desk.", 17, theme.CREAM, (48, 62), "sans")
         self.draw_heap(surface, desk.urgent.heap.items)
         self.draw_routine(surface, desk.routine)
         self.draw_desk(surface, desk.desk)
@@ -71,7 +70,7 @@ class LeadDeskScreen(Screen):
     def draw_heap(self, surface, items):
         panel = pygame.Rect(24, 108, 600, 372)
         theme.draw_panel(surface, panel)
-        theme.draw_text(surface, "URGENT LEADS  -  max-heap (priority queue)", 16, theme.OLD_GOLD,
+        theme.draw_text(surface, "URGENT LEADS", 16, theme.OLD_GOLD,
                         (44, 122), "sans", True)
         if items.size == 0:
             theme.draw_text(surface, "No urgent leads waiting.", 18, theme.MUTED, (44, 170), "sans")
@@ -88,7 +87,7 @@ class LeadDeskScreen(Screen):
             theme.draw_text(surface, item.value.lead_id, 16, theme.CREAM, (x, y - 18), "sans", True, "center")
             theme.draw_text(surface, str(item.priority), 15, theme.OLD_GOLD, (x, y + 1), "sans", True, "center")
         # the same heap as the array it is stored in
-        theme.draw_text(surface, "stored in an array:", 14, theme.MUTED, (44, 392), "sans")
+        theme.draw_text(surface, "", 14, theme.MUTED, (44, 392), "sans")
         for index in range(min(items.size, ARRAY_BOXES)):
             box = pygame.Rect(44 + index * 92, 414, 86, 36)
             pygame.draw.rect(surface, theme.MIDNIGHT, box, border_radius=4)
@@ -109,7 +108,7 @@ class LeadDeskScreen(Screen):
     def draw_routine(self, surface, routine):
         panel = pygame.Rect(24, 494, 600, 146)
         theme.draw_panel(surface, panel)
-        theme.draw_text(surface, "ROUTINE LEADS  -  queue (first in, first out)", 16, theme.OLD_GOLD,
+        theme.draw_text(surface, "ROUTINE LEADS", 16, theme.OLD_GOLD,
                         (44, 508), "sans", True)
         if routine.is_empty():
             theme.draw_text(surface, "No routine leads waiting.", 18, theme.MUTED, (44, 548), "sans")
@@ -128,7 +127,7 @@ class LeadDeskScreen(Screen):
     def draw_desk(self, surface, queue):
         panel = pygame.Rect(640, 108, 616, 532)
         theme.draw_panel(surface, panel)
-        theme.draw_text(surface, f"ON THE DESK  -  circular queue with {queue.capacity} slots",
+        theme.draw_text(surface, f"ON THE DESK",
                         16, theme.OLD_GOLD, (660, 122), "sans", True)
         for slot in range(queue.capacity):
             box = pygame.Rect(660 + slot * (SLOT_WIDTH + 12), 186, SLOT_WIDTH, 150)
@@ -148,7 +147,7 @@ class LeadDeskScreen(Screen):
                 f"rear = (front + count - 1) % {queue.capacity}")
         if not queue.is_empty():
             rule += f" = {queue.rear_index()}"
-        theme.draw_text(surface, rule, 15, theme.CREAM, (660, 396), "mono")
+        theme.draw_text(surface, "", 15, theme.CREAM, (660, 396), "mono")
         sheet = pygame.Rect(660, 428, 576, 140)
         theme.draw_paper(surface, sheet)
         if queue.is_empty():
