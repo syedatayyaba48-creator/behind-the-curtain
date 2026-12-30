@@ -98,11 +98,11 @@ class EvidenceBoardScreen(Screen):
         self.route = None
         if breadth_first:
             self.order = graph.bfs(self.start)
-            how = "Breadth-first search uses a queue: nearest cards first."
+            how = ""
         else:
             self.order = graph.dfs(self.start)
-            how = "Depth-first search goes as deep as it can, then backs up (recursion)."
-        self.result = f"{how} Visited {self.order.size} in {graph.counter.total()} steps."
+            how = ""
+        self.result = f"{how}Visited {self.order.size} in {graph.counter.total()} steps."
 
     def find_route(self):
         investigation = self.app.investigation
@@ -120,10 +120,10 @@ class EvidenceBoardScreen(Screen):
                 names += " -> "
             names += name
         if self.board.kind == "map":
-            self.result = (f"Quickest route (Dijkstra): {names}. "
+            self.result = (f"Quickest route: {names}. "
                            f"{self.route.distance} min on foot, {graph.counter.total()} steps.")
         else:
-            self.result = (f"Fewest links (BFS): {names}. "
+            self.result = (f"Fewest links: {names}. "
                            f"{self.route.distance} link(s), {graph.counter.total()} steps.")
         if investigation.connections_found.size > connections_before:
             self.result += " KEY CONNECTION: noted in your notebook."
@@ -245,7 +245,7 @@ class EvidenceBoardScreen(Screen):
                                pygame.Rect(916, 136, 324, 60), "sans")
         else:
             if showing_map:
-                about = "Corridors are labelled in minutes on foot (a weighted graph)."
+                about = "Corridors are labelled in minutes on foot."
             else:
                 about = "Red string links people who know each other. Every link counts 1."
             theme.draw_wrapped(surface, about, 14, theme.MUTED, pygame.Rect(916, 128, 324, 40), "sans")
@@ -263,7 +263,7 @@ class EvidenceBoardScreen(Screen):
 
     def draw_carousel(self, surface):
         photos = self.app.investigation.inventory.photos
-        theme.draw_text(surface, "PHOTO CAROUSEL  (circular list)", 14, theme.OLD_GOLD, (916, 494), "sans", True)
+        theme.draw_text(surface, "PHOTO CAROUSEL", 14, theme.OLD_GOLD, (916, 494), "sans", True)
         self.next_photo.enabled = photos.size > 1
         self.next_photo.draw(surface)
         if photos.head is None:

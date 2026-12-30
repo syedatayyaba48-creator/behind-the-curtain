@@ -109,7 +109,7 @@ class SearchLabScreen(Screen):
             most = records.count()
             draw_cost_bar(surface, "linear search, filing order", self.name_costs[0], most, 210)
             draw_cost_bar(surface, "binary search, sorted A-Z", self.name_costs[1], most, 268)
-            theme.draw_text(surface, "Binary search only works because a copy is kept sorted by name.",
+            theme.draw_text(surface, "",
                             14, theme.MUTED, (60, 326), "sans")
 
     def draw_number_search(self, surface, records):
@@ -122,8 +122,7 @@ class SearchLabScreen(Screen):
                           self.number_costs[0], most, 472)
             draw_cost_bar(surface, f"AVL index (height {records.balanced_index.height()})",
                           self.number_costs[1], most, 530)
-            theme.draw_text(surface, "Filed in number order, the plain BST is a tall stick; the AVL "
-                            "tree rotates to stay short.", 14, theme.MUTED, (60, 588), "sans")
+            theme.draw_text(surface, "", 14, theme.MUTED, (60, 588), "sans")
 
     def draw_results(self, surface):
         area = pygame.Rect(680, 108, 540, 496)

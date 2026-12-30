@@ -111,9 +111,9 @@ class NotebookScreen(Screen):
         theme.draw_panel(surface, top)
         theme.draw_text(surface, "NOTEBOOK", 28, theme.OLD_GOLD, (48, 26), bold=True)
         if self.showing_trail:
-            subtitle = "The trail: every action you took, in order (a singly linked list)."
+            subtitle = ""
         else:
-            subtitle = "Newest note at the top. A deque lets you add and remove at both ends."
+            subtitle = ""
         theme.draw_text(surface, subtitle, 17, theme.CREAM, (48, 62), "sans")
         self.notes_tab.draw(surface)
         self.trail_tab.draw(surface)
@@ -169,9 +169,7 @@ class NotebookScreen(Screen):
         theme.draw_panel(surface, panel)
         if self.showing_trail:
             theme.draw_text(surface, "THE TRAIL", 16, theme.OLD_GOLD, (920, 124), "sans", True)
-            text = ("Each action is a node that links to the next one. Walking the list from "
-                    "the head replays your investigation in order. Adding at the tail is "
-                    f"O(1).\n\nActions so far: {investigation.trail.size}")
+            text = (f"Actions so far: {investigation.trail.size}")
             theme.draw_wrapped(surface, text, 17, theme.CREAM, pygame.Rect(920, 156, 316, 460), "sans")
             return
         theme.draw_text(surface, f"NOTES  ({len(investigation.notebook)} of {NOTEBOOK_SIZE})",
@@ -185,13 +183,11 @@ class NotebookScreen(Screen):
         self.tear_bottom.enabled = not empty
         self.tear_top.draw(surface)
         self.tear_bottom.draw(surface)
-        theme.draw_text(surface, f"UNDO  (torn notes on the stack: {len(investigation.torn_notes)})",
+        theme.draw_text(surface, f"UNDO  (torn notes: {len(investigation.torn_notes)})",
                         16, theme.OLD_GOLD, (920, 438), "sans", True)
         self.put_back.enabled = not investigation.torn_notes.is_empty()
         self.put_back.draw(surface)
-        text = ("Torn-out notes go on a stack, so the last one torn out is the first "
-                "put back. When the notebook is full, a new note at the top pushes the "
-                "oldest one off the bottom.")
+        text = ""
         theme.draw_wrapped(surface, text, 15, theme.MUTED, pygame.Rect(920, 528, 316, 104), "sans")
 
 

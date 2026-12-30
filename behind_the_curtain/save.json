@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sound": true,
+ "sound": false,
  "cases": [
   {
    "id": "nightingale",
@@ -24,5 +24,8 @@
    "best_rank": ""
   }
  ],
- "open_case": null
+ "open_case": {
+  "id": "nightingale",
+  "journal": []
+ }
 }

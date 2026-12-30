@@ -72,8 +72,7 @@ class InterrogationScreen(Screen):
         top = pygame.Rect(24, 16, 1232, 76)
         theme.draw_panel(surface, top)
         theme.draw_text(surface, "INTERROGATION ROOM", 28, theme.OLD_GOLD, (48, 26), bold=True)
-        theme.draw_text(surface, "Each answer opens two new questions: a binary tree. "
-                        "Going back uses a stack.", 17, theme.CREAM, (48, 62), "sans")
+        theme.draw_text(surface, "", 17, theme.CREAM, (48, 62), "sans")
         self.draw_witnesses(surface)
         if self.conversation is None:
             theme.draw_text(surface, "Nobody to question in this case.", 20, theme.CREAM, (350, 130), "sans")
@@ -161,7 +160,7 @@ class InterrogationScreen(Screen):
             if steps != "":
                 steps += " > "
             steps += line.code
-        theme.draw_wrapped(surface, "Path on the stack: " + steps, 15, theme.CREAM,
+        theme.draw_wrapped(surface, "Path: " + steps, 15, theme.CREAM,
                            pygame.Rect(962, 480, 280, 44), "sans")
         theme.draw_wrapped(surface, "Gold = heard, red ring = you are here. A leaf ends "
                            "that line of questioning.", 14, theme.MUTED, pygame.Rect(962, 540, 280, 80), "sans")
